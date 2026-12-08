@@ -7,39 +7,39 @@
   <testcase name="staticFieldResolverInvokeMNFETest()" classname="com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT" time="0"/>
   <testcase name="staticFieldResolverInvokePNFETest()" classname="com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT" time="0"/>
   <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logStartTest
+  <system-err><![CDATA[Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : staticFieldELResolverNPETest()
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logFinishTest
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : staticFieldELResolverNPETest()
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT cleanup
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logStartTest
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : staticFieldELResolverTest()
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logFinishTest
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : staticFieldELResolverTest()
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT cleanup
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logStartTest
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : staticFieldELResolverInvokeTest()
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT staticFieldELResolverInvokeTest
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT staticFieldELResolverInvokeTest
 INFO: 
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logFinishTest
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : staticFieldELResolverInvokeTest()
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT cleanup
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logStartTest
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : staticFieldResolverInvokeMNFETest()
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT staticFieldResolverInvokeMNFETest
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT staticFieldResolverInvokeMNFETest
 INFO: Test Passed  invoke() threw MethodNotFoundException
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logFinishTest
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : staticFieldResolverInvokeMNFETest()
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT cleanup
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logStartTest
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : staticFieldResolverInvokePNFETest()
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logFinishTest
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : staticFieldResolverInvokePNFETest()
-Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT cleanup
+Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.api.jakarta_el.staticfieldelresolver.ELClientIT cleanup
 INFO: Cleanup method called
 ]]></system-err>
 </testsuite>

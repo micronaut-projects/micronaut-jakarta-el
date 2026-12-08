@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.sun.ts.tests.el.spec.emptyoperator.ELClientIT" tests="5" skipped="0" failures="0" errors="0" timestamp="SANITIZED" hostname="SANITIZED" time="0">
+  <properties/>
+  <testcase name="elEmptyCollectionTest()" classname="com.sun.ts.tests.el.spec.emptyoperator.ELClientIT" time="0"/>
+  <testcase name="elEmptyStringTest()" classname="com.sun.ts.tests.el.spec.emptyoperator.ELClientIT" time="0"/>
+  <testcase name="elEmptyArrayTest()" classname="com.sun.ts.tests.el.spec.emptyoperator.ELClientIT" time="0"/>
+  <testcase name="elEmptyNullTest()" classname="com.sun.ts.tests.el.spec.emptyoperator.ELClientIT" time="0"/>
+  <testcase name="elEmptyMapTest()" classname="com.sun.ts.tests.el.spec.emptyoperator.ELClientIT" time="0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.emptyoperator.ELClientIT logStartTest
+INFO: STARTING TEST : elEmptyCollectionTest()
+Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.emptyoperator.ELClientIT logFinishTest
+INFO: FINISHED TEST : elEmptyCollectionTest()
+Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.emptyoperator.ELClientIT cleanup
+INFO: Cleanup method called
+Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.emptyoperator.ELClientIT logStartTest
+INFO: STARTING TEST : elEmptyStringTest()
+Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.emptyoperator.ELClientIT logFinishTest
+INFO: FINISHED TEST : elEmptyStringTest()
+Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.emptyoperator.ELClientIT cleanup
+INFO: Cleanup method called
+Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.emptyoperator.ELClientIT logStartTest
+INFO: STARTING TEST : elEmptyArrayTest()
+Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.emptyoperator.ELClientIT logFinishTest
+INFO: FINISHED TEST : elEmptyArrayTest()
+Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.emptyoperator.ELClientIT cleanup
+INFO: Cleanup method called
+Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.emptyoperator.ELClientIT logStartTest
+INFO: STARTING TEST : elEmptyNullTest()
+Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.emptyoperator.ELClientIT logFinishTest
+INFO: FINISHED TEST : elEmptyNullTest()
+Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.emptyoperator.ELClientIT cleanup
+INFO: Cleanup method called
+Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.emptyoperator.ELClientIT logStartTest
+INFO: STARTING TEST : elEmptyMapTest()
+Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.emptyoperator.ELClientIT logFinishTest
+INFO: FINISHED TEST : elEmptyMapTest()
+Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.emptyoperator.ELClientIT cleanup
+INFO: Cleanup method called
+]]></system-err>
+</testsuite>
