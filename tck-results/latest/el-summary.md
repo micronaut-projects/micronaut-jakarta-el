@@ -1,10 +1,10 @@
 # Jakarta Expression Language TCK Evidence
 
-- Commit: 7b5ecf87367c29a00a22d4cd014076f09fdfb330
+- Commit: c90e8b8b07b1cd4bd25f18b1f7eb9265a9d29416
 - Project version: 1.2.0-SNAPSHOT
 - Expression Language API baseline: 6.0.1
 - TCK bundle: jakarta-expression-language-tck-6.0.1 (6.0 branch)
-- Workflow: https://github.com/micronaut-projects/micronaut-jakarta-el/actions/runs/48262031585
+- Workflow: https://github.com/micronaut-projects/micronaut-jakarta-el/actions/runs/48284163122
 - Sanitized JUnit XML: junit-xml/
 - Tests: 360
 - Failures: 0
