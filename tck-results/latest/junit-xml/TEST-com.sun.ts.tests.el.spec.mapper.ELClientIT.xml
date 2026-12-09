@@ -4,17 +4,17 @@
   <testcase name="ELFunctionBindingTest()" classname="com.sun.ts.tests.el.spec.mapper.ELClientIT" time="0"/>
   <testcase name="ELVariableBindingTest()" classname="com.sun.ts.tests.el.spec.mapper.ELClientIT" time="0"/>
   <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.mapper.ELClientIT logStartTest
+  <system-err><![CDATA[Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.mapper.ELClientIT logStartTest
 INFO: STARTING TEST : ELFunctionBindingTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.mapper.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.mapper.ELClientIT logFinishTest
 INFO: FINISHED TEST : ELFunctionBindingTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.mapper.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.mapper.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.mapper.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.mapper.ELClientIT logStartTest
 INFO: STARTING TEST : ELVariableBindingTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.mapper.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.mapper.ELClientIT logFinishTest
 INFO: FINISHED TEST : ELVariableBindingTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.mapper.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.mapper.ELClientIT cleanup
 INFO: Cleanup method called
 ]]></system-err>
 </testsuite>

@@ -19,107 +19,107 @@
   <testcase name="elModEqualPreOrTest()" classname="com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT" time="0"/>
   <testcase name="elDivPreBinaryTest()" classname="com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT" time="0"/>
   <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+  <system-err><![CDATA[Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elModEqualPreAndTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elModEqualPreAndTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elModPreBinaryTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elModPreBinaryTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elMultiEqualPreCondTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elMultiEqualPreCondTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elDivEqualPreOrTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elDivEqualPreOrTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elDivEqualPreAndTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elDivEqualPreAndTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elMultiPreBinaryTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elMultiPreBinaryTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elMultiPreRelationalTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elMultiPreRelationalTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elMultiEqualOrCondTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elMultiEqualOrCondTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elDivPreRelationalTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elDivPreRelationalTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elParenPreBinaryTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elParenPreBinaryTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : functionPrecedenceTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : functionPrecedenceTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elDivEqualPreCondTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elDivEqualPreCondTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elModPreRelationalTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elModPreRelationalTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elMultiEqualPreAndTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elMultiEqualPreAndTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elModEqualPreCondTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elModEqualPreCondTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elModEqualPreOrTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elModEqualPreOrTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logStartTest
 INFO: STARTING TEST : elDivPreBinaryTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT logFinishTest
 INFO: FINISHED TEST : elDivPreBinaryTest()
-Dec 08, 2026 9:47:31 AM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.spec.operatorprecedence.ELClientIT cleanup
 INFO: Cleanup method called
 ]]></system-err>
 </testsuite>

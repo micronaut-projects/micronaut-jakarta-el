@@ -11,77 +11,77 @@
   <testcase name="methodExpressionMatchingExactPreferredTest()" classname="com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT" time="0"/>
   <testcase name="methodExpressionMatchingVarArgsTest()" classname="com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT" time="0"/>
   <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
+  <system-err><![CDATA[Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
 INFO: STARTING TEST : negativeMethodExpressionTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
 INFO: Expected Exception Thrown, when Null ELContext passed to getMethodInfo(): NullPointerException
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
 INFO: Expected Exception Thrown, when Null ELContext passed to invoke(): NullPointerException
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
 INFO: Expected Exception Thrown, when method does not exists for getMethodInfo(): MethodNotFoundException
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
 INFO: Expected Exception Thrown, when method does not exists for invoke(): MethodNotFoundException
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
 INFO: Expected Exception Thrown, No such property in ELContextfor getMethodInfo(): PropertyNotFoundException
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
 INFO: Expected Exception Thrown, No such property in ELContextfor invoke(): PropertyNotFoundException
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
 INFO: Expected Exception Thrown. Call to invoke() with string literal ELContext for invoke().
 Expected return type is void: ELException
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT negativeMethodExpressionTest
 INFO: Expected Exception Thrown. Call to invoke() with string literal ELContext for invoke().
 Expected return type can't be coerced: ELException
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
 INFO: FINISHED TEST : negativeMethodExpressionTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
 INFO: STARTING TEST : methodExpressionMatchingOverloadBeatsExactVarArgsTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
 INFO: FINISHED TEST : methodExpressionMatchingOverloadBeatsExactVarArgsTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
 INFO: STARTING TEST : methodExpressionSerializableTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
 INFO: FINISHED TEST : methodExpressionSerializableTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
 INFO: STARTING TEST : positiveMethodExpressionTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
 INFO: FINISHED TEST : positiveMethodExpressionTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
 INFO: STARTING TEST : methodExpressionMatchingCoercionBeatsExactVarArgsTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
 INFO: FINISHED TEST : methodExpressionMatchingCoercionBeatsExactVarArgsTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
 INFO: STARTING TEST : methodExpressionMatchingOverloadBeatsCoercionTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
 INFO: FINISHED TEST : methodExpressionMatchingOverloadBeatsCoercionTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
 INFO: STARTING TEST : methodExpressionMatchingAmbiguousTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
 INFO: FINISHED TEST : methodExpressionMatchingAmbiguousTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
 INFO: STARTING TEST : methodExpressionMatchingExactPreferredTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
 INFO: FINISHED TEST : methodExpressionMatchingExactPreferredTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logStartTest
 INFO: STARTING TEST : methodExpressionMatchingVarArgsTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT logFinishTest
 INFO: FINISHED TEST : methodExpressionMatchingVarArgsTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.methodexpression.ELClientIT cleanup
 INFO: Cleanup method called
 ]]></system-err>
 </testsuite>

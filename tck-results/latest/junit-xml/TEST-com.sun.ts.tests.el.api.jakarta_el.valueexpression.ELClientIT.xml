@@ -6,29 +6,29 @@
   <testcase name="positiveValueExpressionTest()" classname="com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT" time="0"/>
   <testcase name="valueExpressionEqualsTest()" classname="com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT" time="0"/>
   <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logStartTest
+  <system-err><![CDATA[Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logStartTest
 INFO: STARTING TEST : negativeValueExpressionTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logFinishTest
 INFO: FINISHED TEST : negativeValueExpressionTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logStartTest
 INFO: STARTING TEST : valueExpressionSerializableTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logFinishTest
 INFO: FINISHED TEST : valueExpressionSerializableTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logStartTest
 INFO: STARTING TEST : positiveValueExpressionTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logFinishTest
 INFO: FINISHED TEST : positiveValueExpressionTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logStartTest
 INFO: STARTING TEST : valueExpressionEqualsTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT logFinishTest
 INFO: FINISHED TEST : valueExpressionEqualsTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.valueexpression.ELClientIT cleanup
 INFO: Cleanup method called
 ]]></system-err>
 </testsuite>

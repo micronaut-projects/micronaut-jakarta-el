@@ -5,23 +5,23 @@
   <testcase name="resourceBundleELResolverPNWETest()" classname="com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT" time="0"/>
   <testcase name="resourceBundleELResolverTest()" classname="com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT" time="0"/>
   <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT logStartTest
+  <system-err><![CDATA[Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : resourceBundleELResolverNPETest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : resourceBundleELResolverNPETest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : resourceBundleELResolverPNWETest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : resourceBundleELResolverPNWETest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT logStartTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : resourceBundleELResolverTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT logFinishTest
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : resourceBundleELResolverTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT cleanup
+Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.resourcebundleelresolver.ELClientIT cleanup
 INFO: Cleanup method called
 ]]></system-err>
 </testsuite>

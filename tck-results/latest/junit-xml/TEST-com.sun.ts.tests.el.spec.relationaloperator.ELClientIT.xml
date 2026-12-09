@@ -72,425 +72,425 @@
   <testcase name="elDoubleEqualToTest()" classname="com.sun.ts.tests.el.spec.relationaloperator.ELClientIT" time="0"/>
   <testcase name="elBigDecimalGreaterThanEqualTest()" classname="com.sun.ts.tests.el.spec.relationaloperator.ELClientIT" time="0"/>
   <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+  <system-err><![CDATA[Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elIntegerGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elIntegerGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elEqualOperandGreaterThanOrEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elEqualOperandGreaterThanOrEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elBigIntegerLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elBigIntegerLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elFloatLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elFloatLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elEnumEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elEnumEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elBigIntegerGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elBigIntegerGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elEqualOperandLessThanOrEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elEqualOperandLessThanOrEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elIntegerGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elIntegerGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elOtherLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elOtherLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elNullOperandLessThanOrEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elNullOperandLessThanOrEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elStringEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elStringEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elBigDecimalLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elBigDecimalLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elByteLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elByteLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elDoubleGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elDoubleGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elOtherNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elOtherNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elFloatNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elFloatNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elBigDecimalLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elBigDecimalLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elShortLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elShortLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elStringLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elStringLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elBigIntegerEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elBigIntegerEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elByteGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elByteGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elOtherGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elOtherGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elOtherGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elOtherGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elStringGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elStringGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elDoubleLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elDoubleLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elShortEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elShortEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elNullOperandGreaterThanOrEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elNullOperandGreaterThanOrEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elEnumNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elEnumNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elNullOperandNotEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elNullOperandNotEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elLongLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elLongLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elIntegerEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elIntegerEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elDoubleGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elDoubleGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elBigDecimalEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elBigDecimalEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elOtherLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elOtherLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elFloatEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elFloatEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elLongGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elLongGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elByteEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elByteEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elLongGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elLongGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elShortGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elShortGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elShortGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elShortGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elBigIntegerNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elBigIntegerNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elIntegerNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elIntegerNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elShortNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elShortNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elByteGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elByteGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elStringNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elStringNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elShortLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elShortLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elDoubleNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elDoubleNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elFloatGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elFloatGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elNullOperandEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elNullOperandEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elLongLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elLongLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elLongEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elLongEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elBigIntegerGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elBigIntegerGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elOtherEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elOtherEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elIntegerLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elIntegerLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elLongNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elLongNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elByteLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elByteLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elBooleanEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elBooleanEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elFloatGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elFloatGreaterThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elByteNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elByteNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elStringGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elStringGreaterThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elBigDecimalNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elBigDecimalNotEqualToTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elBigIntegerLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elBigIntegerLessThanEqualTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elStringLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elStringLessThanTest()
-Dec 08, 2026 9:47:29 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elBigDecimalGreaterThanTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elBigDecimalGreaterThanTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elBooleanNotEqualToTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elBooleanNotEqualToTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elIntegerLessThanTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elIntegerLessThanTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elDoubleLessThanEqualTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elDoubleLessThanEqualTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elFloatLessThanEqualTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elFloatLessThanEqualTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elDoubleEqualToTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elDoubleEqualToTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logStartTest
 INFO: STARTING TEST : elBigDecimalGreaterThanEqualTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT logFinishTest
 INFO: FINISHED TEST : elBigDecimalGreaterThanEqualTest()
-Dec 08, 2026 9:47:30 AM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
+Dec 04, 2026 10:29:02 PM com.sun.ts.tests.el.spec.relationaloperator.ELClientIT cleanup
 INFO: Cleanup method called
 ]]></system-err>
 </testsuite>
