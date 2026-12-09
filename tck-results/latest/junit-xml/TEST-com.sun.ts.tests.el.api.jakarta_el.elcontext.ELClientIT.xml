@@ -8,53 +8,53 @@
   <testcase name="elContextIsSetPropertyResolvedTest()" classname="com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT" time="0"/>
   <testcase name="elContextGetSetLocaleTest()" classname="com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT" time="0"/>
   <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logStartTest
+  <system-err><![CDATA[Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logStartTest
 INFO: STARTING TEST : elContextPutGetContextTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logFinishTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logFinishTest
 INFO: FINISHED TEST : elContextPutGetContextTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT cleanup
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logStartTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logStartTest
 INFO: STARTING TEST : elContextPutContextNPETest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT elContextPutContextNPETest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT elContextPutContextNPETest
 INFO: Testing: ELContext.putContext(String.class, null)
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
 INFO: Test PASSED
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT elContextPutContextNPETest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT elContextPutContextNPETest
 INFO: Testing: ELContext.putContext(null, testStrg)
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
 INFO: Test PASSED
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logFinishTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logFinishTest
 INFO: FINISHED TEST : elContextPutContextNPETest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT cleanup
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logStartTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logStartTest
 INFO: STARTING TEST : elContextGetContextNPETest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT elContextGetContextNPETest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT elContextGetContextNPETest
 INFO: Testing: ELContext.getContext(null)
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
 INFO: Test PASSED
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logFinishTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logFinishTest
 INFO: FINISHED TEST : elContextGetContextNPETest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT cleanup
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logStartTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logStartTest
 INFO: STARTING TEST : elContextAddGetListenersTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logFinishTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logFinishTest
 INFO: FINISHED TEST : elContextAddGetListenersTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT cleanup
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logStartTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logStartTest
 INFO: STARTING TEST : elContextIsSetPropertyResolvedTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logFinishTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logFinishTest
 INFO: FINISHED TEST : elContextIsSetPropertyResolvedTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT cleanup
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logStartTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logStartTest
 INFO: STARTING TEST : elContextGetSetLocaleTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logFinishTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT logFinishTest
 INFO: FINISHED TEST : elContextGetSetLocaleTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT cleanup
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.elcontext.ELClientIT cleanup
 INFO: Cleanup method called
 ]]></system-err>
 </testsuite>

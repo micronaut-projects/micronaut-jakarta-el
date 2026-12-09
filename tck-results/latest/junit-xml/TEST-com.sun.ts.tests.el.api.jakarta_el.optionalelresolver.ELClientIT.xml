@@ -10,53 +10,53 @@
   <testcase name="optionalELResolverEmptyInvoke()" classname="com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT" time="0"/>
   <testcase name="optionalELResolverObjectNullTest()" classname="com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT" time="0"/>
   <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
+  <system-err><![CDATA[Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : optionalELResolverObjectInvoke()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : optionalELResolverObjectInvoke()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : optionalELResolverObjectNonNullTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : optionalELResolverObjectNonNullTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : optionalELResolverEmptyNullTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : optionalELResolverEmptyNullTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : optionalELResolverObjectInvokeInvalid()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : optionalELResolverObjectInvokeInvalid()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : optionalELResolverEmptyNonNullTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : optionalELResolverEmptyNonNullTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : optionalELResolverEmptyInvokeInvalid()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : optionalELResolverEmptyInvokeInvalid()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : optionalELResolverEmptyInvoke()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : optionalELResolverEmptyInvoke()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : optionalELResolverObjectNullTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : optionalELResolverObjectNullTest()
-Dec 04, 2026 10:29:03 PM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
+Dec 08, 2026 10:00:29 AM com.sun.ts.tests.el.api.jakarta_el.optionalelresolver.ELClientIT cleanup
 INFO: Cleanup method called
 ]]></system-err>
 </testsuite>
