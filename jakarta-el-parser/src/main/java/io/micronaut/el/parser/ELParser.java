@@ -107,7 +107,7 @@ public final class ELParser {
      * @param expression The expression
      * @param options    The limits the expression must respect
      * @return The parsed expression
-     * @since 1.1
+     * @since 1.2.0
      */
     public static ELNode parse(String expression, ELParserOptions options) {
         ELNode node = new ELParser(expression, options).parseComposite();
@@ -145,7 +145,7 @@ public final class ELParser {
      * @param expression The expression
      * @param options    The limits the expression must respect
      * @return The parsed expression
-     * @since 1.1
+     * @since 1.2.0
      */
     public static ELNode parseEval(String expression, ELParserOptions options) {
         ELNode node = parse(expression, options);

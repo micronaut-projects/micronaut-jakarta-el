@@ -19,7 +19,9 @@ class VarargsSpreadExpressionsTest {
         .setBean("bean", new VarargsSpreadBean())
         .setBean("strings", new String[]{"a", "b"})
         .setBean("objects", new Object[]{"a", "b"})
-        .setBean("numbers", new int[]{1, 2});
+        .setBean("numbers", new int[]{1, 2})
+        .setBean("matrix", new String[][]{{"a"}, {"b", "c"}})
+        .setBean("grid", new int[][]{{1}, {2, 3}});
 
     private Object value(ValueExpression expression) {
         return expression.getValue(context);
@@ -46,5 +48,17 @@ class VarargsSpreadExpressionsTest {
     void anArrayOfTheParameterTypeIsSpreadAndAPrimitiveArrayIsPacked() {
         assertEquals("2:java.lang.String", value(SAME_TYPE_ARRAY));
         assertEquals("1:int[]", value(PRIMITIVE_ARRAY));
+    }
+
+    @Test
+    void anArrayOfMoreDimensionsIsSpreadAsAnArrayOfObjects() {
+        assertEquals("2:java.lang.String[]", value(NESTED_ARRAY));
+        assertEquals("2:int[]", value(NESTED_PRIMITIVE_ARRAY));
+    }
+
+    @Test
+    void anArrayParameterIsNotTheParameterOfItsComponent() {
+        assertEquals("int[2]", value(ARRAY_OVERLOAD));
+        assertEquals("int", value(PRIMITIVE_OVERLOAD));
     }
 }

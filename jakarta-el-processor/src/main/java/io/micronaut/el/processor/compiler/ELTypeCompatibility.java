@@ -81,8 +81,17 @@ final class ELTypeCompatibility {
      * assignable, or one of them is a string.
      */
     private static boolean isDirectlyCoercible(ClassElement argument, ClassElement parameter) {
-        return ELCompiler.isUnknown(parameter) || ELCompiler.isUnknown(argument)
-            || argument.getName().equals(parameter.getName())
+        if (ELCompiler.isUnknown(parameter) || ELCompiler.isUnknown(argument)) {
+            return true;
+        }
+        if (argument.isArray() || parameter.isArray()) {
+            // an array type is named after its component, which says nothing of the array: an array is passed
+            // as it is to a parameter of its own type or of a supertype of every array, and coerced to a string
+            return sameType(argument, parameter) || isArrayAssignable(argument, parameter)
+                || !parameter.isArray() && (parameter.getName().equals(String.class.getName())
+                    || isArraySupertype(parameter.getName()));
+        }
+        return argument.getName().equals(parameter.getName())
             || argument.isAssignable(parameter.getName())
             || argument.getName().equals(String.class.getName())
             || parameter.getName().equals(String.class.getName())
@@ -92,12 +101,12 @@ final class ELTypeCompatibility {
 
     /** Whether the type is a number or a character, which the section 1.23.3 coerces between. */
     private static boolean isNumeric(ClassElement type) {
-        return numericRank(type) >= 0 || type.isAssignable(Number.class)
+        return !type.isArray() && numericRank(type) >= 0 || type.isAssignable(Number.class)
             || type.getName().equals("char") || type.isAssignable(Character.class);
     }
 
     private static boolean isBooleanType(ClassElement type) {
-        return type.getName().equals("boolean") || type.isAssignable(Boolean.class);
+        return !type.isArray() && (type.getName().equals("boolean") || type.isAssignable(Boolean.class));
     }
 
     /**
@@ -158,6 +167,9 @@ final class ELTypeCompatibility {
      * @return Whether the types are the same, or a primitive and its wrapper
      */
     static boolean isSameOrBoxed(ClassElement type, ClassElement other) {
+        if (type.isArray() || other.isArray()) {
+            return sameType(type, other);
+        }
         return type.getName().equals(other.getName())
             || other.isPrimitive() && ELCompiler.wrapper(other.getName()).equals(type.getName())
             || type.isPrimitive() && ELCompiler.wrapper(type.getName()).equals(other.getName());
@@ -169,9 +181,24 @@ final class ELTypeCompatibility {
             && first.getArrayDimensions() == second.getArrayDimensions();
     }
 
-    /** Whether an argument is itself the array a variable arity parameter takes. */
+    /**
+     * Whether an argument is itself the array a variable arity parameter takes, which is whether the array is
+     * assignable to the parameter, as the runtime decides it: an array of more dimensions is an array of arrays,
+     * and so an array of {@code Object}, {@code Cloneable} or {@code Serializable}.
+     */
     static boolean isArrayArgument(ClassElement argument, ClassElement arrayParameter) {
-        if (!argument.isArray() || argument.getArrayDimensions() != arrayParameter.getArrayDimensions()) {
+        return isArrayAssignable(argument, arrayParameter);
+    }
+
+    /** Whether an array of the type is assignable to the array type of the parameter. */
+    private static boolean isArrayAssignable(ClassElement argument, ClassElement arrayParameter) {
+        if (!argument.isArray() || !arrayParameter.isArray()) {
+            return false;
+        }
+        if (argument.getArrayDimensions() > arrayParameter.getArrayDimensions()) {
+            return isArraySupertype(arrayParameter.getName());
+        }
+        if (argument.getArrayDimensions() != arrayParameter.getArrayDimensions()) {
             return false;
         }
         ClassElement component = argument.fromArray();
@@ -185,6 +212,12 @@ final class ELTypeCompatibility {
             && (component.isAssignable(parameterComponent) || jdkAssignable(component, parameterComponent));
     }
 
+    /** Whether the type, named without its dimensions, is a supertype of every array. */
+    private static boolean isArraySupertype(String name) {
+        return name.equals(Object.class.getName()) || name.equals(Cloneable.class.getName())
+            || name.equals(java.io.Serializable.class.getName());
+    }
+
     static boolean isAssignable(ClassElement argument, ClassElement parameter) {
         return argument.isAssignable(parameter)
             || parameter.getName().equals(Object.class.getName())
@@ -195,6 +228,9 @@ final class ELTypeCompatibility {
      * @return The width of a numeric type, so that a wider parameter accepts a narrower argument, or -1
      */
     static int numericRank(ClassElement type) {
+        if (type.isArray()) {
+            return -1;
+        }
         return switch (type.getName()) {
             case "byte", ELTypeNames.JAVA_LANG_BYTE -> 0;
             case "short", ELTypeNames.JAVA_LANG_SHORT -> 1;

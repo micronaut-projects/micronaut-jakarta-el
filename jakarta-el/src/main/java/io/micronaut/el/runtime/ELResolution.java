@@ -528,10 +528,9 @@ public final class ELResolution {
             return null;
         }
         if (method == null) {
-            // a method named by an expression that evaluates to null cannot be resolved, which Expressly reports
-            // with an ELException rather than evaluating the invocation to null
-            throw new ELException("Cannot invoke a method whose name is null on an instance of "
-                + (base instanceof ELClass elClass ? elClass.getKlass() : base.getClass()).getName());
+            // a method named by an expression that evaluates to null cannot be resolved, rather than evaluating the
+            // invocation to null: the same exception as for a method expression
+            throw nullMethodName(base);
         }
         if (base instanceof LambdaExpression lambda && "invoke".equals(method)) {
             return lambda.invoke(context, arguments);
@@ -561,8 +560,11 @@ public final class ELResolution {
                                               @Nullable Object method,
                                               Class<?> @Nullable [] paramTypes,
                                               Object @Nullable [] params) {
-        if (base == null || method == null) {
-            throw propertyNotFound(base, method);
+        if (base == null) {
+            throw propertyNotFound(null, method);
+        }
+        if (method == null) {
+            throw nullMethodName(base);
         }
         Object[] arguments = params == null ? new Object[0] : params;
         if (base instanceof LambdaExpression lambda && "invoke".equals(method)) {
@@ -678,6 +680,18 @@ public final class ELResolution {
         throw new ELException("No instance of " + type.getName() + " is available to the functions it declares."
             + " Register one with ELContext.putContext(" + type.getName().replace('$', '.') + ".class, instance), or a"
             + " provider with ELContext.putContext(ELBeanProvider.class, provider)");
+    }
+
+    /**
+     * The exception for a method invoked by a name that evaluates to {@code null}, in a value expression and in a
+     * method expression alike: the property naming the method cannot be resolved.
+     *
+     * @param base The base object
+     * @return The exception
+     */
+    public static PropertyNotFoundException nullMethodName(Object base) {
+        return new PropertyNotFoundException("Cannot invoke a method whose name is null on an instance of "
+            + (base instanceof ELClass elClass ? elClass.getKlass() : base.getClass()).getName());
     }
 
     static PropertyNotFoundException propertyNotFound(@Nullable Object base, @Nullable Object property) {

@@ -21,7 +21,8 @@ class ParitySandboxExpressionsTest {
     private final CompiledELContext context = new CompiledELContext()
         .setBean("bean", "hello")
         .setBean("list", new ArrayList<>(List.of(1L, 2L, 3L)))
-        .setBean("map", new LinkedHashMap<>(Map.of("k", "v")));
+        .setBean("map", new LinkedHashMap<>(Map.of("k", "v")))
+        .setBean("mbeans", java.lang.management.ManagementFactory.getPlatformMBeanServer());
 
     @Test
     void theLanguageItselfIsUntouched() {
@@ -40,6 +41,7 @@ class ParitySandboxExpressionsTest {
     void aCompiledExpressionIsNotSandboxed() {
         // the interpreted expression answers the same only under ELSandbox.UNRESTRICTED
         assertEquals("java.lang.String", value(CLASS_NAME));
+        assertEquals("DefaultDomain", value(MBEAN_DEFAULT_DOMAIN));
     }
 
     private Object value(ValueExpression expression) {

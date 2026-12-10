@@ -292,9 +292,15 @@ and are stopped by it. `ELSandbox.standard()`, the default, denies:
 * `java.lang.Class`, `ClassLoader`, `Module`, `ModuleLayer` and `Package`, and every subtype of them;
 * `Runtime`, `Process`, `ProcessBuilder`, `ProcessHandle`, `System`, `Thread` and `ThreadGroup`;
 * `java.io.File`, `java.net.URI`, `java.net.URL`, `java.nio.file.Path` and `java.util.ServiceLoader`;
-* `jakarta.el.ELContext` and `jakarta.el.ELResolver`, through which an expression would widen its own sandbox;
+* `jakarta.el.ELContext` and `jakarta.el.ELResolver`, through which an expression would widen its own sandbox,
+  and `jakarta.el.ELProcessor`, `ELManager` and `ExpressionFactory`, through which it would create a context or an
+  expression of its own;
 * everything in `java.lang.reflect`, `java.lang.invoke`, `java.lang.module`, `java.security`, `java.rmi`,
   `javax.naming`, `javax.script`, `jdk` and `sun`.
+* every class with a denied supertype, superclass or interface, whether the class itself is exported or not: a
+  driver's `java.sql.Connection`, a `javax.script.ScriptEngine` or the platform's `javax.management.MBeanServer`
+  is denied as the interface it implements. Only `java.io.Serializable`, `Externalizable`, `Closeable`,
+  `Flushable` and `java.security.Principal` are implemented without consequence.
 
 What the application described while it compiled is reached without the sandbox: the properties of its bean
 introspections, the executable methods of its beans, the methods it registered with an `ELMethodContributor`,
@@ -341,14 +347,11 @@ cannot grow the heap.
 
 == Deliberate Divergences
 
-Five behaviours differ from Expressly, from Tomcat Jasper EL, or from both. Four are places the specification
+Four behaviours differ from Expressly, from Tomcat Jasper EL, or from both. Three are places the specification
 leaves open, and the Technology Compatibility Kit passes either way, so the reading kept here is the one that
-is the least surprising. The fifth, the single array argument of a variable arity method, is one the
+is the least surprising. The fourth, the single array argument of a variable arity method, is one the
 specification decides, and the references do not follow.
 
-* The right operand of a relational operator whose left operand is null is evaluated, so `${null gt x}`
-  reports that `x` cannot be resolved and `${null gt (y=1)}` performs the assignment. Both references skip it
-  and answer `false`; only `&&`, `||` and `?:` are specified to short-circuit.
 * A set or map construction iterates in the order it was written in, so `${{'b','a'}}` is `[b, a]`. Both
   references use a hash set and a hash map, whose order is neither the one written nor sorted.
 * The index of `${null[expr]}` is evaluated. Expressly skips it, and Tomcat rejects a null base outright.
@@ -365,6 +368,9 @@ specification decides, and the references do not follow.
   `pick(Object...)` is preferred over `pick(Object)` for an array argument, `Object[]` being the more specific
   parameter. A `null`, or an array that is not assignable such as an `int[]` for `Object...`, is still the single
   element of the array.
+
+Not a divergence: `lt` and `gt` with a null left operand answer `false` without evaluating the right operand, in
+compiled and interpreted expressions alike, as both references do, so `${null gt x}` does not resolve `x`.
 
 Not a divergence: a lambda expression reads its variables as they were bound when it was created, in compiled
 and interpreted expressions alike, as both references do: binding a variable to another value expression

@@ -183,6 +183,8 @@ class ELInterpreterExpressionsTest {
         assertEquals("wrapper", value(ELInterpreterExpressions$ELExpressions.BOXED_OVERLOAD));
         assertEquals("integer", value(ELInterpreterExpressions$ELExpressions.RUNTIME_SUBTYPE_OVERLOAD));
         assertEquals(false, value(ELInterpreterExpressions$ELExpressions.NESTED_RELATIONAL_SHORT_CIRCUIT));
+        assertEquals(false, value(ELInterpreterExpressions$ELExpressions.NULL_GT_SHORT_CIRCUIT));
+        assertEquals(false, value(ELInterpreterExpressions$ELExpressions.NULL_LT_SHORT_CIRCUIT));
         assertEquals(0, ((EvaluationCounter) ((CompiledELContext) context).getBean("counter")).getCalls());
         assertEquals("variable:x", value(ELInterpreterExpressions$ELExpressions.LAMBDA_VARIABLE_SHADOWS_FUNCTION));
         assertThrows(MethodNotFoundException.class,

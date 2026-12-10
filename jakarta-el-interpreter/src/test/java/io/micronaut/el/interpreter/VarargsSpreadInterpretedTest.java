@@ -45,6 +45,8 @@ class VarargsSpreadInterpretedTest {
         processor.defineBean("strings", new String[]{"a", "b"});
         processor.defineBean("objects", new Object[]{"a", "b"});
         processor.defineBean("numbers", new int[]{1, 2});
+        processor.defineBean("matrix", new String[][]{{"a"}, {"b", "c"}});
+        processor.defineBean("grid", new int[][]{{1}, {2, 3}});
         processor.getELManager().importClass(VarargsSpreadBean.class.getName());
         processor.getELManager().importStatic(VarargsSpreadFunctions.class.getName() + ".count");
         // the sandbox is a policy of the interpreted path, not a semantic difference, and this compares semantics
@@ -77,5 +79,17 @@ class VarargsSpreadInterpretedTest {
     void anArrayOfTheParameterTypeIsSpreadAndAPrimitiveArrayIsPacked() {
         assertEquals("2:java.lang.String", value("${bean.argumentType(objects)}"));
         assertEquals("1:int[]", value("${bean.argumentType(numbers)}"));
+    }
+
+    @Test
+    void anArrayOfMoreDimensionsIsSpreadAsAnArrayOfObjects() {
+        assertEquals("2:java.lang.String[]", value("${bean.argumentType(matrix)}"));
+        assertEquals("2:int[]", value("${bean.argumentType(grid)}"));
+    }
+
+    @Test
+    void anArrayParameterIsNotTheParameterOfItsComponent() {
+        assertEquals("int[2]", value("${bean.shape(numbers)}"));
+        assertEquals("int", value("${bean.shape(7)}"));
     }
 }

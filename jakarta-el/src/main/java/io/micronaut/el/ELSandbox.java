@@ -18,19 +18,27 @@ package io.micronaut.el;
 import io.micronaut.core.annotation.Experimental;
 import org.jspecify.annotations.Nullable;
 import jakarta.el.ELContext;
+import jakarta.el.ELManager;
+import jakarta.el.ELProcessor;
 import jakarta.el.ELResolver;
+import jakarta.el.ExpressionFactory;
 
+import java.io.Closeable;
 import java.io.Console;
+import java.io.Externalizable;
 import java.io.File;
 import java.io.FileDescriptor;
+import java.io.Flushable;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.RandomAccessFile;
 import java.io.Reader;
+import java.io.Serializable;
 import java.io.Writer;
 import java.net.URI;
 import java.net.URL;
 import java.nio.file.Path;
+import java.security.Principal;
 import java.util.Formatter;
 import java.util.List;
 import java.util.Locale;
@@ -151,6 +159,7 @@ public interface ELSandbox {
      * @param type The class of the base object, or the class declaring a static method or a constructor
      * @param name The name of the method
      * @return Whether the expression may invoke it
+     * @since 1.2.0
      */
     default boolean allowsMethod(Class<?> type, String name) {
         return allowsType(type);
@@ -204,7 +213,11 @@ public interface ELSandbox {
             ZipFile.class,
             ServiceLoader.class,
             ELContext.class,
-            ELResolver.class
+            ELResolver.class,
+            // each of them creates a context or an expression of its own, outside the sandbox of the expression
+            ELProcessor.class,
+            ELManager.class,
+            ExpressionFactory.class
         );
 
         /**
@@ -272,6 +285,19 @@ public interface ELSandbox {
         );
 
         /**
+         * The interfaces of the denied packages a class may implement and still be allowed: they are markers, or
+         * declare a method that reaches nothing, and so many values implement them that denying their
+         * implementations would deny the values an expression works with.
+         */
+        private static final Set<Class<?>> HARMLESS_SUPERTYPES = Set.of(
+            Serializable.class,
+            Externalizable.class,
+            Closeable.class,
+            Flushable.class,
+            Principal.class
+        );
+
+        /**
          * The packages of the platform whose classes are never judged by their public superclass: what they hold
          * is only ever reached on purpose.
          */
@@ -334,7 +360,7 @@ public interface ELSandbox {
                 }
             }
             String name = component.getName();
-            if (startsWithAny(name, ALWAYS_DENIED_PACKAGES)) {
+            if (startsWithAny(name, ALWAYS_DENIED_PACKAGES) || !supertypesAllowed(component)) {
                 return false;
             }
             Class<?> api = publicType(component);
@@ -350,6 +376,26 @@ public interface ELSandbox {
             // the com.sun packages and the tools the jdk. modules of the platform export
             return !(module.isNamed() && module.getLayer() == ModuleLayer.boot()
                 && module.getName().startsWith("jdk."));
+        }
+
+        /**
+         * Whether every supertype of the class is allowed. The methods of a denied interface are invoked through
+         * the interface on whichever class implements it, an unexported class of the platform included, whose
+         * exported superclass may be no more than {@link Object}, and a class of the classpath as well, whose own
+         * package is allowed: a {@code java.sql.Connection} of a driver, a {@code javax.script.ScriptEngine}, the
+         * {@code javax.management.MBeanServer} of the platform. The verdict of each supertype covers its own
+         * supertypes, so the whole hierarchy is judged.
+         */
+        // the interfaces a class declares are part of its hierarchy, read without reflection metadata, natively too
+        @SuppressWarnings("NoReflection")
+        private static boolean supertypesAllowed(Class<?> type) {
+            for (Class<?> supertype : type.getInterfaces()) {
+                if (!HARMLESS_SUPERTYPES.contains(supertype) && !ALLOWED.get(supertype)) {
+                    return false;
+                }
+            }
+            Class<?> superclass = type.getSuperclass();
+            return superclass == null || superclass == Object.class || ALLOWED.get(superclass);
         }
 
         /**

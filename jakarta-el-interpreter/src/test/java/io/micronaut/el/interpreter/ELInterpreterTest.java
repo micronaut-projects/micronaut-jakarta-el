@@ -450,6 +450,8 @@ class ELInterpreterTest {
         processor.defineFunction("fn", "identity", InterpreterFunctions.class.getMethod("identity", boolean.class));
 
         assertEquals(false, processor.eval("fn:identity(null < counter.bump())"));
+        assertEquals(false, processor.eval("null gt counter.bump()"));
+        assertEquals(false, processor.eval("null lt counter.bump()"));
         assertEquals(0, counter.calls);
     }
 

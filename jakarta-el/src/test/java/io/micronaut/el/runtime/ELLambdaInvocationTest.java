@@ -63,6 +63,22 @@ class ELLambdaInvocationTest {
     }
 
     @Test
+    void anIsolatedAndACapturingContextConvertAsTheirParentConverts() {
+        CompiledELContext parent = new CompiledELContext() {
+            @Override
+            @SuppressWarnings("unchecked")
+            public <T> T convertToType(Object value, Class<T> type) {
+                return type == String.class ? (T) ("converted:" + value) : super.convertToType(value, type);
+            }
+        };
+
+        assertEquals("converted:1", ELLambdaInvocation.isolate(parent).convertToType(1, String.class));
+        assertEquals("converted:1",
+            ELLambdaInvocation.capturing(parent, new MapVariableMapper()).convertToType(1, String.class));
+        assertEquals((Object) 2L, ELLambdaInvocation.isolate(parent).convertToType("2", Long.class));
+    }
+
+    @Test
     void anotherLambdaInvokedWithoutAContextUsesTheContextItCarries() {
         LambdaExpression lambda = new LambdaExpression(List.of(), literal("carried"));
         lambda.setELContext(new CompiledELContext());

@@ -18,7 +18,6 @@ package io.micronaut.el.test;
 import io.micronaut.el.CompiledELContext;
 import io.micronaut.el.CompiledExpressionFactory;
 import jakarta.el.ELContext;
-import jakarta.el.ELException;
 import jakarta.el.ExpressionFactory;
 import jakarta.el.ValueExpression;
 import org.junit.jupiter.api.Test;
@@ -82,10 +81,14 @@ class InterpreterRegressionExpressionsTest {
 
     @Test
     void aMethodNamedNullIsRejected() {
-        assertThrows(ELException.class, () -> value(InterpreterRegressionExpressions$ELExpressions.NULL_METHOD_NAME));
-        assertThrows(ELException.class,
+        // the same exception in a value expression and in a method expression
+        assertThrows(jakarta.el.PropertyNotFoundException.class,
+            () -> value(InterpreterRegressionExpressions$ELExpressions.NULL_METHOD_NAME));
+        assertThrows(jakarta.el.PropertyNotFoundException.class,
             () -> value(InterpreterRegressionExpressions$ELExpressions.NULL_METHOD_NAME_WITH_ARGUMENT));
         assertNull(value(InterpreterRegressionExpressions$ELExpressions.NULL_PROPERTY_NAME));
+        assertThrows(jakarta.el.PropertyNotFoundException.class,
+            () -> InterpreterRegressionExpressions$ELExpressions.NULL_METHOD_EXPRESSION_NAME.invoke(context, new Object[0]));
     }
 
     @Test

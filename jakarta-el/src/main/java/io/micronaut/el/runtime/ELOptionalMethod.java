@@ -39,7 +39,7 @@ import java.util.function.Function;
  * it too.</p>
  *
  * @author Denis Stepanov
- * @since 1.1
+ * @since 1.2.0
  */
 @Internal
 public final class ELOptionalMethod implements ELMethod {

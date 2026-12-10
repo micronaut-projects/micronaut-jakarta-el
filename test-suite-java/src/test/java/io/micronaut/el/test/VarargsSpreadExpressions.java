@@ -20,7 +20,9 @@ import io.micronaut.el.annotation.ELVariable;
         @ELVariable(name = "bean", type = VarargsSpreadBean.class),
         @ELVariable(name = "strings", type = String[].class),
         @ELVariable(name = "objects", type = Object[].class),
-        @ELVariable(name = "numbers", type = int[].class)
+        @ELVariable(name = "numbers", type = int[].class),
+        @ELVariable(name = "matrix", type = String[][].class),
+        @ELVariable(name = "grid", type = int[][].class)
     },
     imports = VarargsSpreadBean.class,
     staticImports = VarargsSpreadFunctions.class
@@ -36,6 +38,12 @@ import io.micronaut.el.annotation.ELVariable;
 // an array of the very type of the parameter, and one of a primitive component, which is not assignable to Object[]
 @ELExpression(value = "${bean.argumentType(objects)}", expectedType = Object.class, name = "sameTypeArray")
 @ELExpression(value = "${bean.argumentType(numbers)}", expectedType = Object.class, name = "primitiveArray")
+// an array of more dimensions is an array of arrays, which are objects, so it is spread like any Object[]
+@ELExpression(value = "${bean.argumentType(matrix)}", expectedType = Object.class, name = "nestedArray")
+@ELExpression(value = "${bean.argumentType(grid)}", expectedType = Object.class, name = "nestedPrimitiveArray")
+// an int and an int[] are different parameter types, though both are named after int
+@ELExpression(value = "${bean.shape(numbers)}", expectedType = Object.class, name = "arrayOverload")
+@ELExpression(value = "${bean.shape(7)}", expectedType = Object.class, name = "primitiveOverload")
 public final class VarargsSpreadExpressions {
 
     private VarargsSpreadExpressions() {

@@ -40,7 +40,7 @@ import java.util.function.Function;
  *
  * @param <T> The type of the value
  * @author Denis Stepanov
- * @since 1.1
+ * @since 1.2.0
  */
 @Internal
 public final class ELClassLoaderCache<T> {

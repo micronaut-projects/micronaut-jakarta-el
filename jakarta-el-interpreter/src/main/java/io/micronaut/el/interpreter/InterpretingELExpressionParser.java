@@ -86,7 +86,7 @@ public final class InterpretingELExpressionParser implements ELExpressionParser 
      * limits.
      *
      * @param options The limits an expression string must respect
-     * @since 1.1
+     * @since 1.2.0
      */
     public InterpretingELExpressionParser(ELParserOptions options) {
         this(loadExecutors(), options);
@@ -113,7 +113,7 @@ public final class InterpretingELExpressionParser implements ELExpressionParser 
      * @param executors The executors, in any order; they are consulted following the {@link
      *                  io.micronaut.core.order.Ordered} contract
      * @param options   The limits an expression string must respect
-     * @since 1.1
+     * @since 1.2.0
      */
     public InterpretingELExpressionParser(List<ELMethodExecutor> executors, ELParserOptions options) {
         this.executors = ELInterpreter.orderExecutors(executors);
@@ -122,7 +122,7 @@ public final class InterpretingELExpressionParser implements ELExpressionParser 
 
     /**
      * @return The limits an expression string must respect
-     * @since 1.1
+     * @since 1.2.0
      */
     public ELParserOptions getOptions() {
         return options;
@@ -161,27 +161,30 @@ public final class InterpretingELExpressionParser implements ELExpressionParser 
 
     private Parsed parse(String expression) {
         CacheEntry entry = parsed.get(expression);
+        boolean inserted = false;
         if (entry == null) {
             CacheEntry created = new CacheEntry(clock.incrementAndGet());
             entry = parsed.putIfAbsent(expression, created);
             if (entry == null) {
                 entry = created;
-                evictBeyondSize();
+                inserted = true;
             }
         } else {
             entry.lastUse = clock.incrementAndGet();
         }
-        boolean parsedOk = false;
+        Parsed result;
         try {
-            Parsed result = entry.get(expression);
-            parsedOk = true;
-            return result;
-        } finally {
-            if (!parsedOk) {
-                // a string that does not parse is not cached, so the entry is left for no one
-                parsed.remove(expression, entry);
-            }
+            result = entry.get(expression);
+        } catch (RuntimeException | Error e) {
+            // a string that does not parse is not cached, so the entry is left for no one, and it evicts no
+            // entry of a string that did parse
+            parsed.remove(expression, entry);
+            throw e;
         }
+        if (inserted) {
+            evictBeyondSize();
+        }
+        return result;
     }
 
     /**

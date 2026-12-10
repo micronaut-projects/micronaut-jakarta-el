@@ -227,7 +227,7 @@ final class ELOverloadSelection {
             return false;
         }
         for (int i = 0; i < firstParameters.length; i++) {
-            if (!firstParameters[i].getType().getName().equals(secondParameters[i].getType().getName())) {
+            if (!ELTypeCompatibility.sameType(firstParameters[i].getType(), secondParameters[i].getType())) {
                 return false;
             }
         }

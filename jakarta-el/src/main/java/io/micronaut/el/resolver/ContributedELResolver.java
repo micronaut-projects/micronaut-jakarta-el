@@ -35,7 +35,7 @@ import java.util.Objects;
  * declines a call no contributed overload accepts, so a method the type declares itself is still found.</p>
  *
  * @author Denis Stepanov
- * @since 1.1
+ * @since 1.2.0
  */
 @Internal
 final class ContributedELResolver extends ELResolver {

@@ -41,7 +41,7 @@ import java.util.function.Function;
  * resolved them to.</p>
  *
  * @author Denis Stepanov
- * @since 1.1
+ * @since 1.2.0
  */
 @Internal
 final class ELCapturedVariables {

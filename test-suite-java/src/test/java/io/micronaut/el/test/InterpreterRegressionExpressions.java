@@ -42,6 +42,7 @@ import io.micronaut.el.annotation.ELVariable;
 @ELExpression(value = "${bean[null]()}", name = "nullMethodName")
 @ELExpression(value = "${bean[null](1)}", name = "nullMethodNameWithArgument")
 @ELExpression(value = "${bean[null]}", name = "nullPropertyName")
+@ELMethodExpression(value = "${bean[null]}", expectedReturnType = Object.class, name = "nullMethodExpressionName")
 @ELMethodExpression(value = "${bean.getName}", expectedReturnType = Integer.class, name = "uncoercedName")
 @ELMethodExpression(value = "${bean.two}", expectedReturnType = String.class, name = "uncoercedTwo")
 @ELMethodExpression(value = "${bean.getName()}", expectedReturnType = Integer.class,

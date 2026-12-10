@@ -815,8 +815,11 @@ final class ELInterpreter {
                                    @Nullable Object method,
                                    Class<?> @Nullable [] paramTypes,
                                    Object @Nullable [] arguments) {
-        if (base == null || method == null) {
+        if (base == null) {
             throw new PropertyNotFoundException("Cannot resolve a method on a null base object");
+        }
+        if (method == null) {
+            throw ELResolution.nullMethodName(base);
         }
         ELMethod resolved = resolveMethod(context, executors, base, method, paramTypes, arguments);
         return resolved.invoke(context, base, arguments);
@@ -844,13 +847,12 @@ final class ELInterpreter {
     }
 
     /**
-     * A method invoked by a name that evaluates to {@code null} cannot be resolved, which Expressly reports with
-     * an {@link ELException} rather than evaluating the invocation to {@code null}.
+     * A method invoked by a name that evaluates to {@code null} cannot be resolved, rather than evaluating the
+     * invocation to {@code null}: the same exception as for a method expression.
      */
     private static Object requireMethodName(Object base, @Nullable Object name) {
         if (name == null) {
-            throw new ELException("Cannot invoke a method whose name is null on an instance of "
-                + (base instanceof ELClass elClass ? elClass.getKlass() : base.getClass()).getName());
+            throw ELResolution.nullMethodName(base);
         }
         return name;
     }
@@ -861,8 +863,11 @@ final class ELInterpreter {
                                   @Nullable Object method,
                                   Class<?> @Nullable [] paramTypes,
                                   Object @Nullable [] arguments) {
-        if (base == null || method == null) {
+        if (base == null) {
             throw new PropertyNotFoundException("Cannot resolve a method on a null base object");
+        }
+        if (method == null) {
+            throw ELResolution.nullMethodName(base);
         }
         for (ELMethodExecutor executor : executors) {
             ELMethod resolved = executor.resolve(context, base, method, ELArguments.of(paramTypes), arguments);
@@ -884,6 +889,19 @@ final class ELInterpreter {
         throw ELMethodDiagnostics.notFound(context, base, method, arguments, executors);
     }
 
+    /**
+     * The class declaring the function the mapper of the context maps the name to, which a reflective executor
+     * binds: a function is invoked without a base object to check.
+     */
+    // the declaring class of the method the application mapped, which the method itself carries
+    @SuppressWarnings("NoReflection")
+    @Nullable
+    private static Class<?> functionOwner(ELContext context, String prefix, String localName) {
+        jakarta.el.FunctionMapper mapper = context.getFunctionMapper();
+        java.lang.reflect.Method mapped = mapper == null ? null : mapper.resolveFunction(prefix, localName);
+        return mapped == null ? null : mapped.getDeclaringClass();
+    }
+
     @Nullable
     private static ELMethod resolveFunction(ELContext context,
                                             List<ELMethodExecutor> executors,
@@ -892,8 +910,11 @@ final class ELInterpreter {
         for (ELMethodExecutor executor : executors) {
             ELMethod resolved = executor.resolveFunction(context, prefix, localName);
             if (resolved != null) {
-                // a function a reflective executor binds is invoked reflectively, so what it returns is checked
-                return executor.isReflective() ? new SandboxedELMethod(resolved) : resolved;
+                // a function a reflective executor binds is invoked reflectively, so the class declaring it is
+                // checked before it runs, and what it returns after
+                return executor.isReflective()
+                    ? new SandboxedELMethod(resolved, functionOwner(context, prefix, localName))
+                    : resolved;
             }
         }
         return null;

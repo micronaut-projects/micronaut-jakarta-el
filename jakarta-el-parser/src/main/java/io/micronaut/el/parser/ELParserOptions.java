@@ -50,7 +50,7 @@ import java.util.function.Function;
  * <p>An expression exceeding a limit is rejected with an {@link ELParsingException}.</p>
  *
  * @author Denis Stepanov
- * @since 1.1
+ * @since 1.2.0
  */
 @Experimental
 public final class ELParserOptions implements Serializable {

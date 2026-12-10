@@ -167,17 +167,30 @@ public final class ReflectiveELMethods {
      * @return An accessible declaration of the same method
      */
     public static Method accessible(Method method) {
-        if (Modifier.isPublic(method.getDeclaringClass().getModifiers())) {
+        if (isAccessible(method.getDeclaringClass())) {
             return method;
         }
         Method found = findAccessible(method.getDeclaringClass(), method);
         return found == null ? method : found;
     }
 
+    /**
+     * Whether the members of the type can be invoked from outside its module: a public class of a package its
+     * module exports, such as the public {@code com.sun.jmx.mbeanserver.JmxMBeanServer} of the platform is not,
+     * whose methods are then invoked through the exported {@code javax.management.MBeanServer}.
+     */
+    private static boolean isAccessible(Class<?> type) {
+        if (!Modifier.isPublic(type.getModifiers())) {
+            return false;
+        }
+        Module module = type.getModule();
+        return !module.isNamed() || module.isExported(type.getPackageName());
+    }
+
     @Nullable
     private static Method findAccessible(Class<?> type, Method method) {
         for (Class<?> anInterface : type.getInterfaces()) {
-            if (Modifier.isPublic(anInterface.getModifiers())) {
+            if (isAccessible(anInterface)) {
                 try {
                     return anInterface.getMethod(method.getName(), method.getParameterTypes());
                 } catch (NoSuchMethodException ignored) {
@@ -193,7 +206,7 @@ public final class ReflectiveELMethods {
         if (superclass == null) {
             return null;
         }
-        if (Modifier.isPublic(superclass.getModifiers())) {
+        if (isAccessible(superclass)) {
             try {
                 return superclass.getMethod(method.getName(), method.getParameterTypes());
             } catch (NoSuchMethodException ignored) {

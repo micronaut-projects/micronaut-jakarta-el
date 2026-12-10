@@ -4,6 +4,7 @@ import io.micronaut.el.annotation.ELEnvironment;
 import io.micronaut.el.annotation.ELExpression;
 import io.micronaut.el.annotation.ELVariable;
 
+import javax.management.MBeanServer;
 import java.util.List;
 import java.util.Map;
 
@@ -16,7 +17,8 @@ import java.util.Map;
 @ELEnvironment(variables = {
     @ELVariable(name = "bean", type = String.class),
     @ELVariable(name = "list", type = List.class),
-    @ELVariable(name = "map", type = Map.class)
+    @ELVariable(name = "map", type = Map.class),
+    @ELVariable(name = "mbeans", type = MBeanServer.class)
 })
 // theLanguageItselfIsUntouched
 @ELExpression(value = "${bean.toUpperCase()}", name = "upperCase")
@@ -30,6 +32,8 @@ import java.util.Map;
 @ELExpression(value = "${x = 3; x * 2}", name = "assignment")
 // theSandboxOfTheContextReplacesTheStandardOne, aCompiledExpressionIsNotSandboxed
 @ELExpression(value = "${bean.getClass().getName()}", name = "className")
+// aClassIsDeniedAsTheDeniedInterfaceItImplements, which evaluates under ELSandbox.UNRESTRICTED only
+@ELExpression(value = "${mbeans.getDefaultDomain()}", name = "mbeanDefaultDomain")
 public final class ParitySandboxExpressions {
 
     private ParitySandboxExpressions() {

@@ -33,6 +33,15 @@ public class VarargsSpreadBean {
         return Arrays.stream(parts).map(String::valueOf).collect(Collectors.joining(separator));
     }
 
+    // overloads whose parameter types share the name of their component
+    public String shape(int value) {
+        return "int";
+    }
+
+    public String shape(int[] values) {
+        return "int[" + values.length + "]";
+    }
+
     public static String staticCount(Object... values) {
         return values.length + ":" + values[0].getClass().getTypeName();
     }

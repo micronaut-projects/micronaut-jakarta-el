@@ -39,6 +39,39 @@ class ELSandboxPolicyTest {
     }
 
     @Test
+    void aClassImplementingAnInterfaceOfADeniedPackageIsDenied() throws Exception {
+        // the platform MBean server is an unexported class whose only exported superclass is Object
+        Class<?> mbeanServer = java.lang.management.ManagementFactory.getPlatformMBeanServer().getClass();
+        assertFalse(mbeanServer.getModule().isExported(mbeanServer.getPackageName()));
+        assertFalse(sandbox.allowsType(mbeanServer));
+        // a class of the classpath, whose own package is allowed, is denied as the interface it implements
+        assertFalse(sandbox.allowsType(DriverConnection.class));
+        assertFalse(sandbox.allowsType(ScriptingEngine.class));
+        assertFalse(sandbox.allowsType(ExtendsScriptingEngine.class));
+        assertFalse(sandbox.allowsType(ScriptingEngine[].class));
+        // and so is a subinterface of a denied interface declared outside the denied package
+        assertFalse(sandbox.allowsType(ConnectionAlias.class));
+    }
+
+    @Test
+    void theMarkerInterfacesOfADeniedPackageDoNotDenyTheirImplementations() {
+        assertTrue(sandbox.allowsType(Value.class));
+        assertTrue(sandbox.allowsType(Named.class));
+        assertTrue(sandbox.allowsType(java.util.ArrayList.class));
+        assertTrue(sandbox.allowsType(java.time.LocalDate.class));
+        assertTrue(sandbox.allowsType(java.io.UncheckedIOException.class));
+        assertTrue(sandbox.allowsType(Thread.State.class));
+    }
+
+    @Test
+    void theFactoriesOfContextsAndExpressionsAreDenied() {
+        assertFalse(sandbox.allowsType(jakarta.el.ELProcessor.class));
+        assertFalse(sandbox.allowsType(jakarta.el.ELManager.class));
+        assertFalse(sandbox.allowsType(jakarta.el.ExpressionFactory.class));
+        assertFalse(sandbox.allowsType(Factory.class));
+    }
+
+    @Test
     void aMethodIsDeniedWithItsTypeOrByName() {
         // a method of a denied type is denied whatever its name
         assertFalse(sandbox.allowsMethod(SecureLoader.class, "toString"));
@@ -63,6 +96,39 @@ class ELSandboxPolicyTest {
     }
 
     private abstract static class ExtendsAbstractPath extends AbstractPath {
+    }
+
+    private abstract static class DriverConnection implements java.sql.Connection {
+    }
+
+    private interface ConnectionAlias extends java.sql.Connection {
+    }
+
+    private abstract static class ScriptingEngine implements javax.script.ScriptEngine {
+    }
+
+    private abstract static class ExtendsScriptingEngine extends ScriptingEngine {
+    }
+
+    private abstract static class Factory extends jakarta.el.ExpressionFactory {
+    }
+
+    private static final class Value implements java.io.Serializable, java.io.Closeable, Comparable<Value> {
+        @Override
+        public void close() {
+        }
+
+        @Override
+        public int compareTo(Value o) {
+            return 0;
+        }
+    }
+
+    private static final class Named implements java.security.Principal {
+        @Override
+        public String getName() {
+            return "n";
+        }
     }
 
     private static final class SecureLoader extends java.security.SecureClassLoader {

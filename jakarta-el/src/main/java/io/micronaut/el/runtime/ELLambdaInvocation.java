@@ -47,7 +47,7 @@ import java.util.Objects;
  * ones and the reflective proxies of the {@code micronaut-jakarta-el-interpreter-reflection} module all use it.</p>
  *
  * @author Denis Stepanov
- * @since 1.1
+ * @since 1.2.0
  */
 @Internal
 public final class ELLambdaInvocation {
@@ -298,6 +298,13 @@ public final class ELLambdaInvocation {
             if (own != null && !own.isEmpty()) {
                 own.remove(own.size() - 1);
             }
+        }
+
+        @Override
+        @Nullable
+        public <T> T convertToType(@Nullable Object value, Class<T> type) {
+            // a context may convert its own way, which the body of the lambda expression evaluates under too
+            return parent.convertToType(value, type);
         }
     }
 

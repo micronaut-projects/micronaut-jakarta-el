@@ -19,7 +19,6 @@ import io.micronaut.el.CompiledExpressionFactory;
 import io.micronaut.el.parser.ELParserOptions;
 import io.micronaut.el.parser.ELParsingException;
 import jakarta.el.ELContext;
-import jakarta.el.ELException;
 import jakarta.el.ExpressionFactory;
 import jakarta.el.LambdaExpression;
 import jakarta.el.StandardELContext;
@@ -228,9 +227,13 @@ class InterpreterRegressionTest {
     @Test
     void aMethodNamedNullIsRejected() {
         ELContext context = context();
-        assertThrows(ELException.class, () -> value(context, "${bean[null]()}"));
-        assertThrows(ELException.class, () -> value(context, "${bean[null](1)}"));
+        // the same exception in a value expression and in a method expression
+        assertThrows(jakarta.el.PropertyNotFoundException.class, () -> value(context, "${bean[null]()}"));
+        assertThrows(jakarta.el.PropertyNotFoundException.class, () -> value(context, "${bean[null](1)}"));
         assertNull(value(context, "${bean[null]}"));
+        jakarta.el.MethodExpression nullNamed =
+            factory.createMethodExpression(context, "${bean[null]}", Object.class, new Class<?>[0]);
+        assertThrows(jakarta.el.PropertyNotFoundException.class, () -> nullNamed.invoke(context, new Object[0]));
     }
 
     // --- 6. the result of a method expression ---

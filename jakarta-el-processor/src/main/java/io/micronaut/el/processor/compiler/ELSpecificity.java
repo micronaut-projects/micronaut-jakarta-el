@@ -84,12 +84,18 @@ final class ELSpecificity {
         if (!elSpecific || argument == null || ELTypeCompatibility.numericRank(argument) < 0) {
             return 0;
         }
-        boolean firstNumeric = ELTypeCompatibility.numericRank(first) >= 0 || first.isAssignable(Number.class);
-        boolean secondNumeric = ELTypeCompatibility.numericRank(second) >= 0 || second.isAssignable(Number.class);
+        boolean firstNumeric = !first.isArray()
+            && (ELTypeCompatibility.numericRank(first) >= 0 || first.isAssignable(Number.class));
+        boolean secondNumeric = !second.isArray()
+            && (ELTypeCompatibility.numericRank(second) >= 0 || second.isAssignable(Number.class));
         return firstNumeric == secondNumeric ? 0 : firstNumeric ? 1 : -1;
     }
 
     static boolean sameBoxedType(ClassElement first, ClassElement second) {
+        if (first.isArray() || second.isArray()) {
+            // an array type is named after its component, and an array of a primitive is not boxed
+            return ELTypeCompatibility.sameType(first, second);
+        }
         return first.getName().equals(second.getName())
             || first.getName().equals(ELCompiler.wrapper(second.getName()))
             || ELCompiler.wrapper(first.getName()).equals(second.getName());

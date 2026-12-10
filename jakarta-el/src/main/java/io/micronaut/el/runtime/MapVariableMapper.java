@@ -74,6 +74,7 @@ public final class MapVariableMapper extends VariableMapper {
      * expression closes over when it is created, section 1.20 of the specification.
      *
      * @return A read-only mapper of the current variables
+     * @since 1.2.0
      */
     public VariableMapper snapshot() {
         return new Snapshot(variables());
