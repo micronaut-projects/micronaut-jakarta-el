@@ -82,6 +82,10 @@ class CompilerRegressionExpressionsTest {
         assertEquals(false, value(NULL_PRIMITIVE_LESS));
         assertEquals(false, value(NULL_PRIMITIVE_LESS_OR_EQUAL));
         assertEquals(false, value(NULL_PRIMITIVE_BOOLEAN));
+        assertEquals(true, value(NULL_PRIMITIVES_LESS_OR_EQUAL));
+        assertEquals(true, value(NULL_PRIMITIVES_GREATER_OR_EQUAL));
+        assertEquals(false, value(NULL_PRIMITIVES_LESS));
+        assertEquals(true, value(NULL_PRIMITIVES_EQUAL));
         assertEquals(0L, value(NULL_PRIMITIVE_IN_LAMBDA));
         assertEquals(0L, value(NULL_PRIMITIVE_NEGATED));
         // the arithmetic of null is the arithmetic of zero
@@ -152,6 +156,9 @@ class CompilerRegressionExpressionsTest {
         assertThrows(PropertyNotFoundException.class, () -> value(OPTIONAL_PROPERTY));
         assertEquals(3, value(OPTIONAL_METHOD));
         assertNull(value(EMPTY_OPTIONAL_METHOD));
+        assertEquals(true, value(OPTIONAL_COMPUTED_METHOD));
+        assertEquals(false, value(EMPTY_OPTIONAL_COMPUTED_METHOD));
+        assertEquals(3, value(OPTIONAL_COMPUTED_VALUE_METHOD));
     }
 
     @Test

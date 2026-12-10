@@ -22,11 +22,26 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class ELParserLimitsTest {
 
+    /**
+     * The defaults are the length and token limits of the earlier releases, so the longest of the ordinary
+     * expressions both references accept are only parsed once the limits are raised.
+     */
     @Test
-    void ordinaryExpressionsAreWithinTheDefaultLimits() {
+    void ordinaryExpressionsAreParsedOnceTheLimitsAreRaised() {
+        ELParserOptions raised = raised();
         for (String expression : ordinaryExpressions()) {
-            assertNotNull(ELParser.parse(expression), expression.substring(0, 30));
+            assertNotNull(ELParser.parse(expression, raised), expression.substring(0, 30));
         }
+        assertThrows(ELParsingException.class, () -> ELParser.parse("x".repeat(17_000) + "${1}"));
+        assertThrows(ELParsingException.class, () -> ELParser.parse("${1} ".repeat(300)));
+    }
+
+    /**
+     * Limits on the length and the token count high enough for the tree height and the nesting to be what bounds
+     * an expression.
+     */
+    static ELParserOptions raised() {
+        return ELParserOptions.defaults().withMaxLength(1_048_576).withMaxTokens(131_072);
     }
 
     @Test
@@ -72,14 +87,14 @@ class ELParserLimitsTest {
     void aTreeTallerThanTheLimitIsRejectedWithoutOverflowingTheStack() {
         int terms = ELParserOptions.DEFAULT_MAX_TREE_HEIGHT + 10;
         ELParsingException e = assertThrows(ELParsingException.class,
-            () -> ELParser.parse("${" + "1+".repeat(terms) + "1}"));
+            () -> ELParser.parse("${" + "1+".repeat(terms) + "1}", raised()));
         assertTrue(e.getMessage().contains("cannot be more than " + ELParserOptions.DEFAULT_MAX_TREE_HEIGHT
             + " nodes high"), e.getMessage());
         // pathological input is rejected on a thread with a small stack as well
         AtomicReference<Throwable> failure = new AtomicReference<>();
         Thread thread = new Thread(null, () -> {
             try {
-                ELParser.parse("${" + "1+".repeat(60_000) + "1}");
+                ELParser.parse("${" + "1+".repeat(60_000) + "1}", raised());
             } catch (Throwable t) {
                 failure.set(t);
             }

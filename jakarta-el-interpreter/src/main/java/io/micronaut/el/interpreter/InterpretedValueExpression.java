@@ -47,7 +47,11 @@ final class InterpretedValueExpression extends ValueExpression implements ELExpr
     private final String expressionString;
     private final Class<?> expectedType;
     private final Map<String, ELMethod> functions;
-    private final ELParserOptions options;
+    /**
+     * The limits the expression is parsed again with once deserialized, absent from a stream written by a version
+     * that did not serialize them.
+     */
+    private final @Nullable ELParserOptions options;
     private transient @Nullable ELNode node;
     private transient @Nullable ELInterpreter interpreter;
     private transient @Nullable String equalityForm;
@@ -130,7 +134,7 @@ final class InterpretedValueExpression extends ValueExpression implements ELExpr
     private ELNode node() {
         ELNode resolved = node;
         if (resolved == null) {
-            resolved = ELParser.parse(expressionString, options);
+            resolved = ELParser.parse(expressionString, options());
             node = resolved;
         }
         return resolved;
@@ -184,5 +188,14 @@ final class InterpretedValueExpression extends ValueExpression implements ELExpr
             throw new PropertyNotWritableException("The expression '" + expressionString + "' is not an lvalue");
         }
         return target;
+    }
+
+    /**
+     * @return The limits the expression was created with, or the defaults for an expression deserialized from a
+     * stream written by a version that did not serialize them, which parsed it with the defaults
+     */
+    private ELParserOptions options() {
+        ELParserOptions own = options;
+        return own != null ? own : ELParserOptions.defaults();
     }
 }

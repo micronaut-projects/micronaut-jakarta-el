@@ -51,7 +51,11 @@ final class InterpretedMethodExpression extends MethodExpression implements ELEx
     private final String expressionString;
     private final Class<?> @Nullable [] expectedParamTypes;
     private final Map<String, ELMethod> functions;
-    private final ELParserOptions options;
+    /**
+     * The limits the expression is parsed again with once deserialized, absent from a stream written by a version
+     * that did not serialize them.
+     */
+    private final @Nullable ELParserOptions options;
     private transient @Nullable ELNode node;
     private transient ELNode.@Nullable Method invocation;
     private transient @Nullable ELInterpreter interpreter;
@@ -143,7 +147,7 @@ final class InterpretedMethodExpression extends MethodExpression implements ELEx
     private ELNode node() {
         ELNode resolved = node;
         if (resolved == null) {
-            resolved = ELParser.parse(expressionString, options);
+            resolved = ELParser.parse(expressionString, options());
             node = resolved;
         }
         return resolved;
@@ -274,5 +278,14 @@ final class InterpretedMethodExpression extends MethodExpression implements ELEx
     private static MethodInfo methodInfo(ELMethod method) {
         return new MethodInfo(method.getName(), method.getReturnType().getType(),
             Argument.toClassArray(method.getArguments()));
+    }
+
+    /**
+     * @return The limits the expression was created with, or the defaults for an expression deserialized from a
+     * stream written by a version that did not serialize them, which parsed it with the defaults
+     */
+    private ELParserOptions options() {
+        ELParserOptions own = options;
+        return own != null ? own : ELParserOptions.defaults();
     }
 }

@@ -32,6 +32,11 @@ import io.micronaut.el.annotation.ELVariable;
 @ELExpression(value = "${probe.nullBean.pages < 1}", expectedType = Object.class, name = "nullPrimitiveLess")
 @ELExpression(value = "${probe.nullBean.pages <= 0}", expectedType = Object.class, name = "nullPrimitiveLessOrEqual")
 @ELExpression(value = "${probe.nullBean.flag == false}", expectedType = Object.class, name = "nullPrimitiveBoolean")
+// two null primitives are equal, so each is less and greater than or equal to the other
+@ELExpression(value = "${probe.nullBean.pages <= probe.nullBean.pages}", expectedType = Object.class, name = "nullPrimitivesLessOrEqual")
+@ELExpression(value = "${probe.nullBean.pages >= probe.nullBean.pages}", expectedType = Object.class, name = "nullPrimitivesGreaterOrEqual")
+@ELExpression(value = "${probe.nullBean.pages < probe.nullBean.pages}", expectedType = Object.class, name = "nullPrimitivesLess")
+@ELExpression(value = "${probe.nullBean.pages == probe.nullBean.pages}", expectedType = Object.class, name = "nullPrimitivesEqual")
 @ELExpression(value = "${probe.probes.stream().filter(p -> p.nullBean.pages == 0).count()}", expectedType = Object.class, name = "nullPrimitiveInLambda")
 @ELExpression(value = "${-probe.nullBean.pages}", expectedType = Object.class, name = "nullPrimitiveNegated")
 @ELExpression(value = "${probe.nullBean.pages + 1}", expectedType = Object.class, name = "nullPrimitiveAdded")
@@ -69,6 +74,10 @@ import io.micronaut.el.annotation.ELVariable;
 @ELExpression(value = "${probe.optionalTitle.present}", expectedType = Object.class, name = "optionalProperty")
 @ELExpression(value = "${probe.optionalTitle.length()}", expectedType = Object.class, name = "optionalMethod")
 @ELExpression(value = "${probe.emptyTitle.length()}", expectedType = Object.class, name = "emptyOptionalMethod")
+// a method named at runtime is first one of the Optional itself
+@ELExpression(value = "${probe.optionalTitle['is' += 'Present']()}", expectedType = Object.class, name = "optionalComputedMethod")
+@ELExpression(value = "${probe.emptyTitle['is' += 'Present']()}", expectedType = Object.class, name = "emptyOptionalComputedMethod")
+@ELExpression(value = "${probe.optionalTitle['len' += 'gth']()}", expectedType = Object.class, name = "optionalComputedValueMethod")
 // a null argument selects the primitive overload
 @ELExpression(value = "${probe.nullable(null)}", expectedType = Object.class, name = "nullArgumentOverload")
 public final class CompilerRegressionExpressions {

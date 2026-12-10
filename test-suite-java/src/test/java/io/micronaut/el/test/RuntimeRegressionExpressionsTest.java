@@ -88,6 +88,58 @@ class RuntimeRegressionExpressionsTest {
     }
 
     @Test
+    void theElementOfAnArrayIsConvertedOncePerAssignment() {
+        RegressionPlain bean = new RegressionPlain();
+        CompiledELContext context = incrementingContext();
+        context.setBean("bean", bean);
+
+        RuntimeRegressionExpressions$ELExpressions.ASSIGN_INT_ELEMENT.getValue(context);
+        assertArrayEquals(new int[]{6, 0}, bean.getInts());
+    }
+
+    /**
+     * A context whose resolver converts to an int not idempotently, so that a value converted twice is seen.
+     */
+    private static CompiledELContext incrementingContext() {
+        return new CompiledELContext(new jakarta.el.ELResolver() {
+            @Override
+            @SuppressWarnings("unchecked")
+            public <T> T convertToType(jakarta.el.ELContext context, Object value, Class<T> type) {
+                if ((type == int.class || type == Integer.class) && value instanceof Number number) {
+                    context.setPropertyResolved(true);
+                    return (T) Integer.valueOf(number.intValue() + 1);
+                }
+                return null;
+            }
+
+            @Override
+            public Object getValue(jakarta.el.ELContext context, Object base, Object property) {
+                return null;
+            }
+
+            @Override
+            public Class<?> getType(jakarta.el.ELContext context, Object base, Object property) {
+                return null;
+            }
+
+            @Override
+            public void setValue(jakarta.el.ELContext context, Object base, Object property, Object value) {
+                // reads and writes are left to the other resolvers
+            }
+
+            @Override
+            public boolean isReadOnly(jakarta.el.ELContext context, Object base, Object property) {
+                return false;
+            }
+
+            @Override
+            public Class<?> getCommonPropertyType(jakarta.el.ELContext context, Object base) {
+                return null;
+            }
+        });
+    }
+
+    @Test
     void aFailedAssignmentIsAnELException() {
         CompiledELContext context = new CompiledELContext().setBean("bean", new RegressionPlain());
 

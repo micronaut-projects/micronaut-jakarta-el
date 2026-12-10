@@ -681,10 +681,12 @@ public final class ELCompiler {
                                 Typed base,
                                 ExpressionDef ctx) {
         ClassElement baseType = base.type();
-        if (baseType != null && isOptional(baseType) && !declaresMethod(baseType, methodName, method)) {
+        if (baseType != null && isOptional(baseType) && methodName != null
+            && !declaresMethod(baseType, methodName, method)) {
             // the OptionalELResolver of the specification: the method of the value, null when it is empty; a method
             // Optional declares itself (map, orElse...) keeps priority, as the resolver chain and the interpreter
-            // try the bean resolver before the OptionalELResolver
+            // try the bean resolver before the OptionalELResolver. A name only known at runtime may well be one of
+            // those methods, so the Optional stays the base the resolver chain selects the method of
             return access(unwrapOptional(base, baseType), ctx, (value, accessContext) ->
                 compileMethod(method, methodName, value, accessContext));
         }
@@ -1216,10 +1218,12 @@ public final class ELCompiler {
                 anyNull = parameters.get(1).isNull();
             }
             ExpressionDef whenNull = ExpressionDef.constant(operator == BinaryOperator.NOT_EQUAL);
-            if (left.primitiveNullable() && right.primitiveNullable()
-                && (operator == BinaryOperator.EQUAL || operator == BinaryOperator.NOT_EQUAL)) {
+            if (left.primitiveNullable() && right.primitiveNullable() && operator != BinaryOperator.LESS_THAN
+                && operator != BinaryOperator.GREATER_THAN) {
+                // two null operands are equal, so they are also less or greater than or equal to each other, the
+                // A == B rule the sections 1.8.1 and 1.9.1 apply before anything else
                 ExpressionDef bothNull = parameters.get(0).isNull().and(parameters.get(1).isNull());
-                whenNull = operator == BinaryOperator.EQUAL ? bothNull : new ExpressionDef.IsFalse(bothNull);
+                whenNull = operator == BinaryOperator.NOT_EQUAL ? new ExpressionDef.IsFalse(bothNull) : bothNull;
             }
             return StatementDef.multi(new StatementDef.If(anyNull, whenNull.returning()),
                 compare.apply(a, b).returning());

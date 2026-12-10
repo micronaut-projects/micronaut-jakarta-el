@@ -267,6 +267,17 @@ class ELSandboxTest {
     }
 
     @Test
+    void aFunctionWhoseDeclaringClassCannotBeToldIsDenied() throws NoSuchMethodException {
+        // a mapper answering with another method the second time it is asked: the method the executor bound is
+        // not the one whose class would be checked, so the function is denied rather than checked against the
+        // wrong class
+        Method bound = Math.class.getMethod("abs", int.class);
+        Method other = Integer.class.getMethod("valueOf", int.class);
+        assertDenied(drifting(bound, other), "${rt:f(1)}");
+        assertEquals((Object) 1, evaluate(unrestricted(drifting(bound, other)), "${rt:f(-1)}"));
+    }
+
+    @Test
     void aSubclassOfADeniedTypeIsDenied() {
         assertFalse(ELSandbox.standard().allowsType(SecureClassLoaderSubclass.class));
         assertFalse(ELSandbox.standard().allowsType(java.lang.reflect.Method.class));
@@ -353,6 +364,24 @@ class ELSandboxTest {
     private static CompiledELContext unrestricted(CompiledELContext context) {
         context.putContext(ELSandbox.class, ELSandbox.UNRESTRICTED);
         return context;
+    }
+
+    private static CompiledELContext drifting(Method first, Method then) {
+        return new CompiledELContext() {
+            private final FunctionMapper mapper = new FunctionMapper() {
+                private int calls;
+
+                @Override
+                public Method resolveFunction(String prefix, String localName) {
+                    return "rt".equals(prefix) && "f".equals(localName) ? (calls++ == 0 ? first : then) : null;
+                }
+            };
+
+            @Override
+            public FunctionMapper getFunctionMapper() {
+                return mapper;
+            }
+        };
     }
 
     private static CompiledELContext functionContext(String name, Method function) {

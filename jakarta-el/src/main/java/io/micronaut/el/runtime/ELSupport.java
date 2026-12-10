@@ -886,9 +886,12 @@ public final class ELSupport {
             Object coerced;
             try {
                 coerced = available ? edit(string, type) : NO_EDITOR;
-            } catch (LinkageError _) {
-                // java.desktop is not in the runtime image
-                available = false;
+            } catch (LinkageError e) {
+                if (isJavaBeansMissing(e)) {
+                    // java.desktop is not in the runtime image, which no later coercion changes
+                    available = false;
+                }
+                // otherwise the editor of this type misses a class of its own, which leaves the others usable
                 coerced = NO_EDITOR;
             }
             if (coerced != NO_EDITOR) {
@@ -898,6 +901,15 @@ public final class ELSupport {
                 return null;
             }
             throw cannotCoerce(string, type);
+        }
+
+        /**
+         * Whether the error is the JavaBeans API itself missing, rather than a class the editor of one type needs.
+         */
+        private static boolean isJavaBeansMissing(LinkageError error) {
+            String message = error.getMessage();
+            return error instanceof NoClassDefFoundError && message != null
+                && (message.startsWith("java/beans/") || message.startsWith("java.beans."));
         }
 
         @Nullable

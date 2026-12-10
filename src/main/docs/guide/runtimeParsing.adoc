@@ -124,8 +124,8 @@ modify must not be passed directly to the expression factory.
 To bound CPU, memory and stack use, the parser applies the limits of an api:el.parser.ELParserOptions[]. By default
 it rejects an expression:
 
-* longer than 1,048,576 characters (`maxLength`);
-* containing more than 131,072 tokens (`maxTokens`);
+* longer than 16,384 characters (`maxLength`);
+* containing more than 1,024 tokens (`maxTokens`);
 * nesting constructs deeper than 100 levels (`maxDepth`): a parenthesised sub-expression, an argument, a list, set or
 map element, an index, the operand of a unary operator, the branches of a choice, the right side of an assignment and
 the body of a lambda each nest one level, while a chain of left associative operators such as `a + b + c` or
@@ -133,7 +133,9 @@ the body of a lambda each nest one level, while a chain of left associative oper
 * whose syntax tree is more than 1,000 nodes high (`maxTreeHeight`), which is what bounds a very long operator
 chain: every consumer walks the tree recursively.
 
-The defaults hold on a thread whose stack is half of the usual one. To change them, pass the options to the parser:
+The length and the token count are the limits of the earlier releases; a larger expression, such as one a tool
+generates, is accepted once the limits are raised. The defaults hold on a thread whose stack is half of the usual
+one. To change them, pass the options to the parser:
 
 [source,java]
 ----

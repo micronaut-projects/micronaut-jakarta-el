@@ -116,6 +116,10 @@ class CompilerRegressionInterpretedTest {
         assertEquals(false, value("${probe.nullBean.pages < 1}"));
         assertEquals(false, value("${probe.nullBean.pages <= 0}"));
         assertEquals(false, value("${probe.nullBean.flag == false}"));
+        assertEquals(true, value("${probe.nullBean.pages <= probe.nullBean.pages}"));
+        assertEquals(true, value("${probe.nullBean.pages >= probe.nullBean.pages}"));
+        assertEquals(false, value("${probe.nullBean.pages < probe.nullBean.pages}"));
+        assertEquals(true, value("${probe.nullBean.pages == probe.nullBean.pages}"));
         assertEquals(0L, value("${probe.probes.stream().filter(p -> p.nullBean.pages == 0).count()}"));
         assertEquals(0L, value("${-probe.nullBean.pages}"));
         assertEquals(1L, value("${probe.nullBean.pages + 1}"));
@@ -194,6 +198,10 @@ class CompilerRegressionInterpretedTest {
     void theMethodOfAnOptionalIsTheOneOfItsValue() {
         assertEquals(3, value("${probe.optionalTitle.length()}"));
         assertNull(value("${probe.emptyTitle.length()}"));
+        // a method named at runtime is first one of the Optional itself
+        assertEquals(true, value("${probe.optionalTitle['is' += 'Present']()}"));
+        assertEquals(false, value("${probe.emptyTitle['is' += 'Present']()}"));
+        assertEquals(3, value("${probe.optionalTitle['len' += 'gth']()}"));
     }
 
     @Test

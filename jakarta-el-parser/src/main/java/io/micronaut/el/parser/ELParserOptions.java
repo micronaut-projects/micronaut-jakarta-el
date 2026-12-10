@@ -56,13 +56,15 @@ import java.util.function.Function;
 public final class ELParserOptions implements Serializable {
 
     /**
-     * The number of characters an expression may contain by default.
+     * The number of characters an expression may contain by default, the limit of the earlier releases: a longer
+     * expression is accepted only when it is configured.
      */
-    public static final int DEFAULT_MAX_LENGTH = 1_048_576;
+    public static final int DEFAULT_MAX_LENGTH = 16_384;
     /**
-     * The number of tokens an expression may contain by default.
+     * The number of tokens an expression may contain by default, the limit of the earlier releases: an expression
+     * of more tokens is accepted only when it is configured.
      */
-    public static final int DEFAULT_MAX_TOKENS = 131_072;
+    public static final int DEFAULT_MAX_TOKENS = 1_024;
     /**
      * The nesting depth an expression may reach by default, see {@link ELParser#DEFAULT_MAX_DEPTH}.
      */

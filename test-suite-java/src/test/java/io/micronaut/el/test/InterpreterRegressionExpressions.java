@@ -23,9 +23,10 @@ import io.micronaut.el.annotation.ELVariable;
 /**
  * Compile-time counterparts of the expressions of {@code InterpreterRegressionTest}, with the same text.
  *
- * <p>The long expressions are the ones the original parser limits rejected; the processor parses an
- * {@code @ELExpression} with the same parser and its default limits, so their compiling is the compile-time
- * side of the limits.</p>
+ * <p>The long expressions exceed the default length and token limits, which are the ones of the earlier
+ * releases; the processor parses an {@code @ELExpression} with the same parser, and the build of this module raises
+ * its limits through the {@code micronaut.el.parser.maxLength} and {@code maxTokens} options, as
+ * {@code InterpreterRegressionTest} raises the ones of the interpreter.</p>
  */
 @ELEnvironment(variables = @ELVariable(name = "bean", type = InterpreterRegressionBean.class))
 @ELExpression(value = InterpreterRegressionExpressions.LONG_TEXT, name = "longText")

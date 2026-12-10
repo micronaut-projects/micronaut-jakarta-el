@@ -365,13 +365,39 @@ public final class ELResolverChain extends CompositeELResolver {
     @Nullable
     public Object invoke(ELContext context, @Nullable Object base, @Nullable Object method, Class<?> @Nullable [] paramTypes, @Nullable Object[] params) {
         context.setPropertyResolved(false);
+        boolean ownMethod = base instanceof Optional && isOptionalMethod(method, params == null ? 0 : params.length);
         for (ELResolver invoker : invokers) {
+            if (ownMethod && invoker instanceof OptionalELResolver) {
+                // a method the Optional declares itself is the one of the Optional, not of its value, as the
+                // interpreter and a compiled expression selecting it by its name invoke it
+                continue;
+            }
             Object value = invoker.invoke(context, base, method, paramTypes, params);
             if (context.isPropertyResolved()) {
                 return value;
             }
         }
         return null;
+    }
+
+    /**
+     * Whether {@link Optional} declares, or inherits from {@link Object}, a public method of the name taking as many
+     * arguments. The methods are listed rather than looked up reflectively, which a native image would need the
+     * reflection metadata of {@code Optional} for.
+     */
+    private static boolean isOptionalMethod(@Nullable Object method, int arity) {
+        if (!(method instanceof String name)) {
+            return false;
+        }
+        return switch (name) {
+            case "get", "isPresent", "isEmpty", "stream", "hashCode", "toString", "getClass", "notify", "notifyAll" ->
+                arity == 0;
+            case "ifPresent", "filter", "map", "flatMap", "or", "orElse", "orElseGet", "equals" -> arity == 1;
+            case "ifPresentOrElse" -> arity == 2;
+            case "orElseThrow" -> arity <= 1;
+            case "wait" -> arity <= 2;
+            default -> false;
+        };
     }
 
     /**

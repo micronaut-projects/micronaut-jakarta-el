@@ -60,24 +60,30 @@ class InterpreterRegressionTest {
 
     /**
      * The long expressions of {@code InterpreterRegressionExpressions}, evaluated by the interpreter: each one is
-     * accepted by Expressly and Tomcat, and was rejected by the original limits.
+     * accepted by Expressly and Tomcat, and needs the length and token limits raised, the defaults being the limits
+     * of the earlier releases. The generated counterparts are compiled with the same limits raised through the
+     * options of the processor.
      */
     @Test
-    void longOrdinaryExpressionsAreInterpreted() {
+    void longOrdinaryExpressionsAreInterpretedOnceTheLimitsAreRaised() {
+        assertThrows(ELParsingException.class, () -> value(context(), longText()));
+        assertThrows(ELParsingException.class, () -> value(context(), manyParts()));
+        ExpressionFactory raisedFactory = new CompiledExpressionFactory(List.of(),
+            new InterpretingELExpressionParser(raised()));
         ELContext context = context();
-        assertEquals("x".repeat(17_000) + "1", value(context, longText()));
-        assertEquals(600, ((List<?>) value(context, longList())).size());
-        assertEquals("1 ".repeat(300), value(context, manyParts()));
-        assertEquals(150L, value(context, longSum()));
-        assertEquals(true, value(context, longConjunction()));
-        assertEquals("a".repeat(120), value(context, longConcatenation()));
-        assertEquals("a", value(context, longTrimChain()));
+        assertEquals("x".repeat(17_000) + "1", value(raisedFactory, context, longText()));
+        assertEquals(600, ((List<?>) value(raisedFactory, context, longList())).size());
+        assertEquals("1 ".repeat(300), value(raisedFactory, context, manyParts()));
+        assertEquals(150L, value(raisedFactory, context, longSum()));
+        assertEquals(true, value(raisedFactory, context, longConjunction()));
+        assertEquals("a".repeat(120), value(raisedFactory, context, longConcatenation()));
+        assertEquals("a", value(raisedFactory, context, longTrimChain()));
     }
 
     /**
      * The limits are an API of the runtime factory, so no generated expression can exercise them: the processor
-     * parses an {@code @ELExpression} with the default limits, which the long expressions of
-     * {@code InterpreterRegressionExpressions} show compile.
+     * reads its own limits from its options, which the long expressions of
+     * {@code InterpreterRegressionExpressions} are compiled with.
      */
     @Test
     void theLimitsAreConfigurableThroughTheFactory() throws Exception {
@@ -87,7 +93,7 @@ class InterpreterRegressionTest {
 
         // a taller tree needs a larger stack, as the options document
         ExpressionFactory raised = new CompiledExpressionFactory(List.of(), new InterpretingELExpressionParser(
-            ELParserOptions.defaults().withMaxTreeHeight(4_000)));
+            raised().withMaxTreeHeight(4_000)));
         assertEquals(3_000L, onStack(16 * 1024 * 1024,
             () -> raised.createValueExpression(context, chain, Object.class).getValue(context)));
 
@@ -141,7 +147,7 @@ class InterpreterRegressionTest {
         int terms = ELParserOptions.DEFAULT_MAX_TREE_HEIGHT - 3;
         assertEquals("n" + "a".repeat(terms), onStack(512 * 1024, () -> {
             ELContext own = context();
-            return new CompiledExpressionFactory(List.of(), new InterpretingELExpressionParser())
+            return new CompiledExpressionFactory(List.of(), new InterpretingELExpressionParser(raised()))
                 .createValueExpression(own, "${bean.name" + " += 'a'".repeat(terms) + "}", Object.class)
                 .getValue(own);
         }));
@@ -380,7 +386,18 @@ class InterpreterRegressionTest {
     }
 
     private Object value(ELContext context, String expression) {
+        return value(factory, context, expression);
+    }
+
+    private static Object value(ExpressionFactory factory, ELContext context, String expression) {
         return factory.createValueExpression(context, expression, Object.class).getValue(context);
+    }
+
+    /**
+     * The limits the long expressions need, which the generated counterparts are compiled with as well.
+     */
+    private static ELParserOptions raised() {
+        return ELParserOptions.defaults().withMaxLength(65_536).withMaxTokens(8_192);
     }
 
     private ELContext context() {

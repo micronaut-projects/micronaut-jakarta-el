@@ -890,16 +890,24 @@ final class ELInterpreter {
     }
 
     /**
-     * The class declaring the function the mapper of the context maps the name to, which a reflective executor
-     * binds: a function is invoked without a base object to check.
+     * The class declaring the function a reflective executor bound, read from the method the mapper of the
+     * context maps the name to: a function is invoked without a base object to check. The class is only known
+     * when that method is the very one the executor bound, which the identity of both tells, so that a mapper
+     * answering differently from one call to the next, or an executor binding functions another way, leaves it
+     * unknown, and the function denied.
      */
     // the declaring class of the method the application mapped, which the method itself carries
     @SuppressWarnings("NoReflection")
     @Nullable
-    private static Class<?> functionOwner(ELContext context, String prefix, String localName) {
+    private static Class<?> functionOwner(ELContext context, String prefix, String localName, ELMethod bound) {
         jakarta.el.FunctionMapper mapper = context.getFunctionMapper();
         java.lang.reflect.Method mapped = mapper == null ? null : mapper.resolveFunction(prefix, localName);
-        return mapped == null ? null : mapped.getDeclaringClass();
+        if (mapped == null) {
+            return null;
+        }
+        String identity = io.micronaut.el.parser.ELNodes.functionIdentity(mapped.getDeclaringClass().getName(),
+            mapped.getName(), java.util.Arrays.stream(mapped.getParameterTypes()).map(Class::getTypeName).toList());
+        return identity.equals(bound.identity()) ? mapped.getDeclaringClass() : null;
     }
 
     @Nullable
@@ -913,7 +921,7 @@ final class ELInterpreter {
                 // a function a reflective executor binds is invoked reflectively, so the class declaring it is
                 // checked before it runs, and what it returns after
                 return executor.isReflective()
-                    ? new SandboxedELMethod(resolved, functionOwner(context, prefix, localName))
+                    ? SandboxedELMethod.function(resolved, functionOwner(context, prefix, localName, resolved))
                     : resolved;
             }
         }

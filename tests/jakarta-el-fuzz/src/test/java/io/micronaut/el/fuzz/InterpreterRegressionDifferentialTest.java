@@ -45,9 +45,16 @@ final class InterpreterRegressionDifferentialTest {
         new org.apache.el.ExpressionFactoryImpl(),
         new CompiledExpressionFactory(List.of(), new InterpretingELExpressionParser()));
 
+    /**
+     * The references accept these, and the interpreter does once its length and token limits are raised: the
+     * defaults are the limits of the earlier releases.
+     */
     @Test
     void longOrdinaryExpressionsAreAccepted() {
-        for (ExpressionFactory factory : FACTORIES) {
+        List<ExpressionFactory> factories = List.of(FACTORIES.get(0), FACTORIES.get(1),
+            new CompiledExpressionFactory(List.of(), new InterpretingELExpressionParser(
+                io.micronaut.el.parser.ELParserOptions.defaults().withMaxLength(65_536).withMaxTokens(8_192))));
+        for (ExpressionFactory factory : factories) {
             ELContext context = context(factory);
             String name = factory.getClass().getName();
             assertEquals("x".repeat(17_000) + "1", value(factory, context, "x".repeat(17_000) + "${1}"), name);
