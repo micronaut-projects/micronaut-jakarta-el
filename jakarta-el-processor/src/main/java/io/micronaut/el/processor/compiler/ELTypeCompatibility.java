@@ -219,6 +219,11 @@ final class ELTypeCompatibility {
     }
 
     static boolean isAssignable(ClassElement argument, ClassElement parameter) {
+        if (argument.isArray() || parameter.isArray()) {
+            // an array type is named after its component, which the assignability of the elements compares
+            return sameType(argument, parameter) || isArrayAssignable(argument, parameter)
+                || argument.isArray() && !parameter.isArray() && isArraySupertype(parameter.getName());
+        }
         return argument.isAssignable(parameter)
             || parameter.getName().equals(Object.class.getName())
             || (numericRank(argument) >= 0 && parameter.getName().equals(Number.class.getName()));

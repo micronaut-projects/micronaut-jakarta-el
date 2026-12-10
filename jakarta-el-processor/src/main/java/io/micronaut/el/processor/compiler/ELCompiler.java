@@ -1909,11 +1909,23 @@ public final class ELCompiler {
             Typed compiled = arguments.typed(i);
             ClassElement type = compiled.type();
             if (type != null && !(compiled.expression().type() instanceof TypeDef.Primitive)
-                && !type.isEnum() && !type.isFinal()) {
+                && !hasExactRuntimeType(type)) {
                 return true;
             }
         }
         return false;
+    }
+
+    /**
+     * Whether a value of the static type is of that very type at runtime: an enum, a final class, and an array of
+     * a primitive or of such a type, an array of arrays included, which cannot hold an array of a subtype.
+     */
+    private static boolean hasExactRuntimeType(ClassElement type) {
+        ClassElement component = type;
+        while (component.isArray()) {
+            component = component.fromArray();
+        }
+        return component.isPrimitive() || component.isEnum() || component.isFinal();
     }
 
     @Nullable

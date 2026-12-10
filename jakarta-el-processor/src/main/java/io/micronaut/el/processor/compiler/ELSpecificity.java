@@ -60,6 +60,9 @@ final class ELSpecificity {
 
     /** Whether the first type is assignable to the second, a primitive compared as its wrapper. */
     private static boolean assignable(ClassElement first, ClassElement second) {
+        if (first.isArray() || second.isArray()) {
+            return ELTypeCompatibility.isAssignable(first, second);
+        }
         if (first.isAssignable(second)) {
             return true;
         }
