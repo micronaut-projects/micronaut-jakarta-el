@@ -20,7 +20,9 @@ import io.micronaut.core.annotation.Internal;
 import io.micronaut.core.type.Argument;
 import io.micronaut.el.ELMethod;
 import io.micronaut.el.ELSandbox;
+import io.micronaut.el.ELSandboxException;
 import io.micronaut.el.runtime.ELSandboxedResolution;
+import jakarta.el.ELClass;
 import jakarta.el.ELContext;
 import org.jspecify.annotations.Nullable;
 
@@ -43,12 +45,30 @@ final class SandboxedELMethod implements ELMethod {
     private static final long serialVersionUID = 1L;
 
     private final ELMethod method;
+    private final boolean function;
+    private final @Nullable Class<?> functionOwner;
 
     /**
      * @param method The method the reflective executor resolved
      */
     SandboxedELMethod(ELMethod method) {
+        this(method, false, null);
+    }
+
+    private SandboxedELMethod(ELMethod method, boolean function, @Nullable Class<?> functionOwner) {
         this.method = method;
+        this.function = function;
+        this.functionOwner = functionOwner;
+    }
+
+    /**
+     * @param method The function the reflective executor bound, invoked without a base object
+     * @param owner  The class declaring it, or {@code null} when it cannot be told, which denies the function
+     *               under any sandbox but {@link ELSandbox#UNRESTRICTED}
+     * @return The sandboxed function
+     */
+    static SandboxedELMethod function(ELMethod method, @Nullable Class<?> owner) {
+        return new SandboxedELMethod(method, true, owner);
     }
 
     /**
@@ -65,8 +85,16 @@ final class SandboxedELMethod implements ELMethod {
     @Nullable
     public Object invoke(ELContext context, @Nullable Object base, Object @Nullable [] arguments) {
         ELSandbox sandbox = ELSandbox.of(context);
+        // the class of the base object, or the class of a static method, a constructor or a function, and the
+        // method itself, before it runs: what it does is done by the time its value is checked
         if (base != null) {
-            ELSandboxedResolution.checkAccess(sandbox, base);
+            ELSandboxedResolution.checkInvocation(sandbox, base, method.getName());
+        } else if (function && sandbox != ELSandbox.UNRESTRICTED) {
+            Class<?> owner = functionOwner;
+            if (owner == null) {
+                throw new ELSandboxException(method.getName());
+            }
+            ELSandboxedResolution.checkInvocation(sandbox, new ELClass(owner), method.getName());
         }
         return ELSandboxedResolution.checkValue(sandbox, method.invoke(context, base, arguments));
     }

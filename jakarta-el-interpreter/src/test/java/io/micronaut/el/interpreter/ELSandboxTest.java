@@ -37,6 +37,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -46,6 +47,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * methods, static members and constructors dynamically. Where that resolution reflects, these are the paths
  * through which it would otherwise reach arbitrary Java; where it does not, the application described what it
  * reaches and the sandbox stays out of the way.
+ *
+ * <p>These regressions are interpreter-only by design: the sandbox guards the expression strings an application
+ * builds at runtime, while a compiled expression is source of the application and is not sandboxed (see
+ * {@code aCompiledExpressionIsNotSandboxed}), so a generated counterpart of a denied expression would evaluate.
+ * The regressions whose result does not depend on the sandbox have their generated counterparts in
+ * {@code io.micronaut.el.test.parity.ParitySandboxExpressions} of the Java test suite.</p>
  */
 class ELSandboxTest {
 
@@ -221,6 +228,56 @@ class ELSandboxTest {
     }
 
     @Test
+    void aClassIsDeniedAsTheDeniedInterfaceItImplements() {
+        // the platform MBean server is an unexported class whose only exported superclass is Object, and its
+        // methods are invoked through javax.management.MBeanServer, which the sandbox denies
+        CompiledELContext context = context()
+            .setBean("mbeans", java.lang.management.ManagementFactory.getPlatformMBeanServer());
+        assertDenied(context, "${mbeans.getDefaultDomain()}");
+        assertDenied(context, "${mbeans.getMBeanCount()}");
+        CompiledELContext unrestricted = unrestricted(context()
+            .setBean("mbeans", java.lang.management.ManagementFactory.getPlatformMBeanServer()));
+        assertEquals("DefaultDomain", evaluate(unrestricted, "${mbeans.getDefaultDomain()}"));
+    }
+
+    @Test
+    void theFactoriesOfContextsAndExpressionsAreOutOfReach() {
+        // a context or an expression they create would be evaluated outside the sandbox of the expression
+        CompiledELContext context = context()
+            .setBean("processor", new jakarta.el.ELProcessor())
+            .setBean("manager", new ELManager())
+            .setBean("factory", factory);
+        assertDenied(context, "${processor.eval('1 + 1')}");
+        assertDenied(context, "${manager.toString()}");
+        assertDenied(context, "${factory.toString()}");
+    }
+
+    @Test
+    void theClassDeclaringAFunctionIsCheckedBeforeTheFunctionRuns() throws NoSuchMethodException {
+        // a function is invoked without a base object, and one returning nothing hands back no value to check,
+        // so the class declaring it and its name are checked before it runs
+        Method spin = Thread.class.getMethod("onSpinWait");
+        assertDenied(functionContext("spin", spin), "${rt:spin()}");
+        Method getInteger = Integer.class.getMethod("getInteger", String.class);
+        assertDenied(functionContext("integer", getInteger), "${rt:integer('x')}");
+        assertEquals((Object) 7, evaluate(functionContext("valueOf", Integer.class.getMethod("valueOf", String.class)),
+            "${rt:valueOf('7')}"));
+        CompiledELContext unrestricted = unrestricted(functionContext("spin", spin));
+        assertNull(evaluate(unrestricted, "${rt:spin()}"));
+    }
+
+    @Test
+    void aFunctionWhoseDeclaringClassCannotBeToldIsDenied() throws NoSuchMethodException {
+        // a mapper answering with another method the second time it is asked: the method the executor bound is
+        // not the one whose class would be checked, so the function is denied rather than checked against the
+        // wrong class
+        Method bound = Math.class.getMethod("abs", int.class);
+        Method other = Integer.class.getMethod("valueOf", int.class);
+        assertDenied(drifting(bound, other), "${rt:f(1)}");
+        assertEquals((Object) 1, evaluate(unrestricted(drifting(bound, other)), "${rt:f(-1)}"));
+    }
+
+    @Test
     void aSubclassOfADeniedTypeIsDenied() {
         assertFalse(ELSandbox.standard().allowsType(SecureClassLoaderSubclass.class));
         assertFalse(ELSandbox.standard().allowsType(java.lang.reflect.Method.class));
@@ -307,6 +364,38 @@ class ELSandboxTest {
     private static CompiledELContext unrestricted(CompiledELContext context) {
         context.putContext(ELSandbox.class, ELSandbox.UNRESTRICTED);
         return context;
+    }
+
+    private static CompiledELContext drifting(Method first, Method then) {
+        return new CompiledELContext() {
+            private final FunctionMapper mapper = new FunctionMapper() {
+                private int calls;
+
+                @Override
+                public Method resolveFunction(String prefix, String localName) {
+                    return "rt".equals(prefix) && "f".equals(localName) ? (calls++ == 0 ? first : then) : null;
+                }
+            };
+
+            @Override
+            public FunctionMapper getFunctionMapper() {
+                return mapper;
+            }
+        };
+    }
+
+    private static CompiledELContext functionContext(String name, Method function) {
+        return new CompiledELContext() {
+            @Override
+            public FunctionMapper getFunctionMapper() {
+                return new FunctionMapper() {
+                    @Override
+                    public Method resolveFunction(String prefix, String localName) {
+                        return "rt".equals(prefix) && name.equals(localName) ? function : null;
+                    }
+                };
+            }
+        };
     }
 
     private static CompiledELContext runtimeFunctionContext(Method runtime) {

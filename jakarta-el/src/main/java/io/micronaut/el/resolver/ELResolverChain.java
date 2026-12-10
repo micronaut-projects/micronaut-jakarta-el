@@ -76,6 +76,7 @@ public final class ELResolverChain extends CompositeELResolver {
         Map.entry(IntrospectionELResolver.class, CONVERTS),
         Map.entry(StreamELResolver.class, CONVERTS),
         Map.entry(ExecutableMethodELExecutor.class, CONVERTS),
+        Map.entry(ContributedELResolver.class, CONVERTS),
         Map.entry(StaticFieldELResolver.class, CONVERTS),
         Map.entry(MapELResolver.class, CONVERTS | INVOKES),
         Map.entry(ResourceBundleELResolver.class, CONVERTS | INVOKES),
@@ -96,7 +97,7 @@ public final class ELResolverChain extends CompositeELResolver {
      */
     private static final Set<Class<?>> BASE_REQUIRED = Set.of(
         CommonELResolver.class, IntrospectionELResolver.class, StreamELResolver.class,
-        ExecutableMethodELExecutor.class,
+        ExecutableMethodELExecutor.class, ContributedELResolver.class,
         StaticFieldELResolver.class, MapELResolver.class, ResourceBundleELResolver.class, ListELResolver.class,
         ArrayELResolver.class, RecordELResolver.class, OptionalELResolver.class, BeanELResolver.class);
 
@@ -108,7 +109,7 @@ public final class ELResolverChain extends CompositeELResolver {
      */
     private static final Set<Class<?>> NON_REFLECTIVE = Set.of(
         CommonELResolver.class, IntrospectionELResolver.class, StreamELResolver.class,
-        ExecutableMethodELExecutor.class,
+        ExecutableMethodELExecutor.class, ContributedELResolver.class,
         MapELResolver.class, ListELResolver.class, ArrayELResolver.class, ResourceBundleELResolver.class,
         BeanNameELResolver.class);
 
@@ -362,15 +363,41 @@ public final class ELResolverChain extends CompositeELResolver {
 
     @Override
     @Nullable
-    public Object invoke(ELContext context, @Nullable Object base, @Nullable Object method, Class<?> @Nullable [] paramTypes, @Nullable Object[] params) {
+    public Object invoke(ELContext context, @Nullable Object base, @Nullable Object method, Class<?> @Nullable [] paramTypes, Object @Nullable [] params) {
         context.setPropertyResolved(false);
+        boolean ownMethod = base instanceof Optional && isOptionalMethod(method, params == null ? 0 : params.length);
         for (ELResolver invoker : invokers) {
+            if (ownMethod && invoker instanceof OptionalELResolver) {
+                // a method the Optional declares itself is the one of the Optional, not of its value, as the
+                // interpreter and a compiled expression selecting it by its name invoke it
+                continue;
+            }
             Object value = invoker.invoke(context, base, method, paramTypes, params);
             if (context.isPropertyResolved()) {
                 return value;
             }
         }
         return null;
+    }
+
+    /**
+     * Whether {@link Optional} declares, or inherits from {@link Object}, a public method of the name taking as many
+     * arguments. The methods are listed rather than looked up reflectively, which a native image would need the
+     * reflection metadata of {@code Optional} for.
+     */
+    private static boolean isOptionalMethod(@Nullable Object method, int arity) {
+        if (!(method instanceof String name)) {
+            return false;
+        }
+        return switch (name) {
+            case "get", "isPresent", "isEmpty", "stream", "hashCode", "toString", "getClass", "notify", "notifyAll" ->
+                arity == 0;
+            case "ifPresent", "filter", "map", "flatMap", "or", "orElse", "orElseGet", "equals" -> arity == 1;
+            case "ifPresentOrElse" -> arity == 2;
+            case "orElseThrow" -> arity <= 1;
+            case "wait" -> arity <= 2;
+            default -> false;
+        };
     }
 
     /**

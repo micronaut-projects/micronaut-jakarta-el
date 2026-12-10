@@ -44,6 +44,31 @@ public final class ELSandboxException extends ELException {
     }
 
     /**
+     * @param type   The type the expression reached
+     * @param method The method of that type the expression is not allowed to invoke
+     * @since 1.2.0
+     */
+    public ELSandboxException(Class<?> type, String method) {
+        super("An expression parsed at runtime is not allowed to invoke the method '" + method + "' of "
+            + type.getName() + ". Declare the expression with @ELExpression so that it is compiled, or widen the"
+            + " sandbox with ELContext.putContext(ELSandbox.class, sandbox).");
+        this.type = type;
+    }
+
+    /**
+     * A function bound reflectively whose declaring class cannot be told, so that the sandbox cannot check it.
+     *
+     * @param function The name of the function
+     * @since 1.2.0
+     */
+    public ELSandboxException(String function) {
+        super("An expression parsed at runtime is not allowed to invoke the function '" + function + "', whose"
+            + " declaring class cannot be checked. Declare the expression with @ELExpression so that it is"
+            + " compiled, or widen the sandbox with ELContext.putContext(ELSandbox.class, sandbox).");
+        this.type = Object.class;
+    }
+
+    /**
      * @return The type the expression reached
      */
     public Class<?> getType() {

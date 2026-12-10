@@ -91,6 +91,107 @@
     {
       "type": "java.math.BigDecimal",
       "serializable": true
+    },
+    {
+      "comment": "A method an Optional declares itself is invoked on the Optional when its name is only known at runtime: the resolver chain hands it to jakarta.el.BeanELResolver rather than to the OptionalELResolver, which would invoke it on the value.",
+      "type": "java.util.Optional",
+      "methods": [
+        {
+          "name": "get",
+          "parameterTypes": []
+        },
+        {
+          "name": "isPresent",
+          "parameterTypes": []
+        },
+        {
+          "name": "isEmpty",
+          "parameterTypes": []
+        },
+        {
+          "name": "stream",
+          "parameterTypes": []
+        },
+        {
+          "name": "orElseThrow",
+          "parameterTypes": []
+        },
+        {
+          "name": "ifPresent",
+          "parameterTypes": [
+            "java.util.function.Consumer"
+          ]
+        },
+        {
+          "name": "ifPresentOrElse",
+          "parameterTypes": [
+            "java.util.function.Consumer",
+            "java.lang.Runnable"
+          ]
+        },
+        {
+          "name": "filter",
+          "parameterTypes": [
+            "java.util.function.Predicate"
+          ]
+        },
+        {
+          "name": "map",
+          "parameterTypes": [
+            "java.util.function.Function"
+          ]
+        },
+        {
+          "name": "flatMap",
+          "parameterTypes": [
+            "java.util.function.Function"
+          ]
+        },
+        {
+          "name": "or",
+          "parameterTypes": [
+            "java.util.function.Supplier"
+          ]
+        },
+        {
+          "name": "orElse",
+          "parameterTypes": [
+            "java.lang.Object"
+          ]
+        },
+        {
+          "name": "orElseGet",
+          "parameterTypes": [
+            "java.util.function.Supplier"
+          ]
+        },
+        {
+          "name": "orElseThrow",
+          "parameterTypes": [
+            "java.util.function.Supplier"
+          ]
+        },
+        {
+          "name": "equals",
+          "parameterTypes": [
+            "java.lang.Object"
+          ]
+        },
+        {
+          "name": "hashCode",
+          "parameterTypes": []
+        },
+        {
+          "name": "toString",
+          "parameterTypes": []
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "comment": "The resolver chain ends with jakarta.el.BeanELResolver, and jakarta.el.ELUtil reads the messages of the exceptions the API throws, a property or a method that is not found among them, from this bundle.",
+      "bundle": "jakarta.el.PrivateMessages"
     }
   ]
 }

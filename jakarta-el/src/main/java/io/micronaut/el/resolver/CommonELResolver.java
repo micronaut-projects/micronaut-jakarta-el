@@ -16,6 +16,7 @@
 package io.micronaut.el.resolver;
 
 import io.micronaut.core.annotation.Internal;
+import io.micronaut.core.reflect.ReflectionUtils;
 import io.micronaut.core.type.Argument;
 import io.micronaut.el.ELMethod;
 import io.micronaut.el.ELMethodExecutor;
@@ -89,11 +90,20 @@ public final class CommonELResolver extends ELResolver implements ELMethodExecut
     @Override
     @Nullable
     public Class<?> getType(ELContext context, @Nullable Object base, @Nullable Object property) {
-        if (base != null && LENGTH.equals(property) && ELArray.isArray(base)) {
-            context.setPropertyResolved(base, property);
-            return int.class;
+        if (base == null || !ELArray.isArray(base)) {
+            return null;
         }
-        return null;
+        context.setPropertyResolved(base, property);
+        if (LENGTH.equals(property)) {
+            // the length is read only, and a read only property has no type to assign to, as described for
+            // getType in the specification and as the ArrayELResolver answers
+            return null;
+        }
+        int index = arrayIndex(property);
+        if (index < 0 || index >= ELArray.length(base)) {
+            throw new PropertyNotFoundException("The index " + index + " is out of the bounds of the array");
+        }
+        return base.getClass().getComponentType();
     }
 
     @Override
@@ -149,7 +159,18 @@ public final class CommonELResolver extends ELResolver implements ELMethodExecut
         if (index < 0 || index >= length) {
             throw new PropertyNotFoundException();
         }
-        ELArray.set(base, index, value);
+        // the value is coerced to the component type, as the ArrayELResolver of the specification requires the
+        // caller to, so that the assignment of a Long to an int[] or of a number to a String[] stores the
+        // coerced value rather than failing the JVM array store check. A value the caller already coerced, as
+        // ELResolution.setValue does, is stored as it is: a converter of the context runs once per assignment
+        Class<?> componentType = base.getClass().getComponentType();
+        Object coerced = value != null && ReflectionUtils.getWrapperType(componentType).isInstance(value)
+            ? value : ELSupport.coerceToType(context, value, componentType);
+        try {
+            ELArray.set(base, index, coerced);
+        } catch (IllegalArgumentException | ClassCastException e) {
+            throw new ELException(e);
+        }
     }
 
     @Override
