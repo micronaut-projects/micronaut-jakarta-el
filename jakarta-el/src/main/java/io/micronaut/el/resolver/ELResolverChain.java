@@ -363,7 +363,7 @@ public final class ELResolverChain extends CompositeELResolver {
 
     @Override
     @Nullable
-    public Object invoke(ELContext context, @Nullable Object base, @Nullable Object method, Class<?> @Nullable [] paramTypes, @Nullable Object[] params) {
+    public Object invoke(ELContext context, @Nullable Object base, @Nullable Object method, Class<?> @Nullable [] paramTypes, Object @Nullable [] params) {
         context.setPropertyResolved(false);
         boolean ownMethod = base instanceof Optional && isOptionalMethod(method, params == null ? 0 : params.length);
         for (ELResolver invoker : invokers) {
