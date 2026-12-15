@@ -15,10 +15,12 @@
  */
 package io.micronaut.el.interpreter;
 
+import io.micronaut.el.parser.ELParsingException;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class InterpretingELExpressionParserTest {
@@ -36,5 +38,25 @@ class InterpretingELExpressionParserTest {
         assertEquals(InterpretingELExpressionParser.CACHE_SIZE, parser.cachedExpressions());
         assertTrue(parser.isCached("${0}"));
         assertFalse(parser.isCached("${1}"));
+    }
+
+    @Test
+    void aStringThatDoesNotParseEvictsNoEntry() {
+        // this is the cache of the interpreter, which a compiled expression does not use: there is no generated
+        // counterpart
+        InterpretingELExpressionParser parser = new InterpretingELExpressionParser();
+        for (int i = 0; i < InterpretingELExpressionParser.CACHE_SIZE; i++) {
+            parser.createValueExpression(null, "${" + i + "}", Object.class);
+        }
+        for (int i = 0; i < 10; i++) {
+            String invalid = "${" + i + " +}";
+            assertThrows(ELParsingException.class, () -> parser.createValueExpression(null, invalid, Object.class));
+            assertFalse(parser.isCached(invalid));
+        }
+
+        assertEquals(InterpretingELExpressionParser.CACHE_SIZE, parser.cachedExpressions());
+        for (int i = 0; i < InterpretingELExpressionParser.CACHE_SIZE; i++) {
+            assertTrue(parser.isCached("${" + i + "}"));
+        }
     }
 }

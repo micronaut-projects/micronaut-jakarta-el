@@ -24,3 +24,10 @@ dependencies {
     testImplementation libs.junit.jupiter
     testRuntimeOnly libs.junit.jupiter.engine
 }
+
+// the long expressions of InterpreterRegressionExpressions exceed the default length and token limits of the
+// parser, which are the limits of the earlier releases: they are compiled with the limits raised, as the
+// interpreted counterparts raise the ones of the interpreter
+tasks.named("compileTestJava", JavaCompile) {
+    options.compilerArgs += ['-Amicronaut.el.parser.maxLength=65536', '-Amicronaut.el.parser.maxTokens=8192']
+}

@@ -147,6 +147,8 @@ import java.util.Map;
 @ELExpression(value = "${varargs.boxed(integer)}", name = "boxedOverload")
 @ELExpression(value = "${varargs.pick(number)}", name = "runtimeSubtypeOverload")
 @ELExpression(value = "${fn:identity(null < counter.bump())}", name = "nestedRelationalShortCircuit")
+@ELExpression(value = "${null gt counter.bump()}", name = "nullGtShortCircuit")
+@ELExpression(value = "${null lt counter.bump()}", name = "nullLtShortCircuit")
 @ELExpression(value = "${shadow('x')}", name = "lambdaVariableShadowsFunction")
 @ELExpression(value = "${varargs.emptyVarargs()}", expectedType = Object.class, name = "emptyVarargsAmbiguity")
 @ELExpression(value = "${varargs.numeric(1)}", expectedType = Object.class, name = "numericAmbiguity")
