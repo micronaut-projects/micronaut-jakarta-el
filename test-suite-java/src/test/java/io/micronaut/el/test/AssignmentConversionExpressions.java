@@ -15,6 +15,7 @@ import io.micronaut.el.annotation.ELVariable;
 })
 @ELExpression(value = "${counter.count = 5; counter.count}", name = "assignIntrospectedProperty")
 @ELExpression(value = "${names[0] = 5; names[0]}", name = "assignNullConvertedElement")
+@ELExpression(value = "${counter.name = ' x '; counter.name}", name = "assignSameTypeConverted")
 public final class AssignmentConversionExpressions {
 
     private AssignmentConversionExpressions() {

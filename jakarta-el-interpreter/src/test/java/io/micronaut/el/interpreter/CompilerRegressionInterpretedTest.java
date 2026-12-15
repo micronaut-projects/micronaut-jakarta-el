@@ -207,6 +207,8 @@ class CompilerRegressionInterpretedTest {
         assertEquals(java.util.Optional.of("y"), value("${probe.optionalTitle['o' += 'f']('y')}"));
         assertEquals(java.util.Optional.empty(), value("${probe.optionalTitle['emp' += 'ty']()}"));
         assertEquals(java.util.Optional.of("x"), value("${probe.optionalTitle.ofNullable('x')}"));
+        // a static method of a nested generic class invoked through an instance
+        assertEquals("box:x", value("${probe.box.label('x')}"));
     }
 
     @Test

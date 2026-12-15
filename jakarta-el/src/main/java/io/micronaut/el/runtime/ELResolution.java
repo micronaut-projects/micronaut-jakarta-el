@@ -405,9 +405,12 @@ public final class ELResolution {
      */
     @Nullable
     static Object coerceAssigned(ELContext context, @Nullable Object value, @Nullable Class<?> type) {
-        if (type == null || type == Object.class || (value != null && type.isInstance(value))) {
+        if (type == null) {
             return value;
         }
+        // the converters of the context are consulted once per assignment, for a value of the type as well, as
+        // the earlier releases and the reference implementations do: a converter may well trim a string into a
+        // string. The resolver then stores what it is given
         try {
             return ELSupport.coerceToType(context, value, type);
         } catch (ELException e) {

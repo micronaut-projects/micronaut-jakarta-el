@@ -57,6 +57,16 @@ class AssignmentConversionTest {
         assertNull(names[0]);
     }
 
+    @Test
+    void aValueOfThePropertyTypeIsStillConvertedOnce() {
+        ConversionCounter counter = new ConversionCounter();
+        CompiledELContext context = new CompiledELContext(new TrimmingConverter()).setBean("counter", counter);
+        context.putContext(ELSandbox.class, ELSandbox.UNRESTRICTED);
+
+        assertEquals("x", value(context, "${counter.name = ' x '; counter.name}"));
+        assertEquals("x", counter.getName());
+    }
+
     private Object value(ELContext context, String expression) {
         return factory.createValueExpression(context, expression, Object.class).getValue(context);
     }
@@ -75,6 +85,15 @@ class AssignmentConversionTest {
     public static class ConversionCounter {
 
         private int count;
+        private String name;
+
+        public String getName() {
+            return name;
+        }
+
+        public void setName(String name) {
+            this.name = name;
+        }
 
         public int getCount() {
             return count;
@@ -103,6 +122,47 @@ class AssignmentConversionTest {
             if (type == String.class && value != null) {
                 context.setPropertyResolved(true);
                 return stringConversions++ == 0 ? null : (T) "again";
+            }
+            return null;
+        }
+
+        @Override
+        public Object getValue(ELContext context, Object base, Object property) {
+            return null;
+        }
+
+        @Override
+        public Class<?> getType(ELContext context, Object base, Object property) {
+            return null;
+        }
+
+        @Override
+        public void setValue(ELContext context, Object base, Object property, Object value) {
+            // reads and writes are left to the other resolvers
+        }
+
+        @Override
+        public boolean isReadOnly(ELContext context, Object base, Object property) {
+            return false;
+        }
+
+        @Override
+        public Class<?> getCommonPropertyType(ELContext context, Object base) {
+            return null;
+        }
+    }
+
+    /**
+     * A converter that trims a string into a string: it must run for a value already of the type of the property.
+     */
+    static final class TrimmingConverter extends ELResolver {
+
+        @Override
+        @SuppressWarnings("unchecked")
+        public <T> T convertToType(ELContext context, Object value, Class<T> type) {
+            if (type == String.class && value instanceof String string) {
+                context.setPropertyResolved(true);
+                return (T) string.trim();
             }
             return null;
         }

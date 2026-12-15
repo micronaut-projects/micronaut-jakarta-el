@@ -83,6 +83,8 @@ import io.micronaut.el.annotation.ELVariable;
 @ELExpression(value = "${probe.optionalTitle['o' += 'f']('y')}", expectedType = Object.class, name = "optionalComputedOf")
 @ELExpression(value = "${probe.optionalTitle['emp' += 'ty']()}", expectedType = Object.class, name = "optionalComputedEmpty")
 @ELExpression(value = "${probe.optionalTitle.ofNullable('x')}", expectedType = Object.class, name = "optionalNamedOfNullable")
+// a static method of a nested generic class invoked through an instance is named on the class
+@ELExpression(value = "${probe.box.label('x')}", expectedType = Object.class, name = "nestedStaticThroughInstance")
 // a null argument selects the primitive overload
 @ELExpression(value = "${probe.nullable(null)}", expectedType = Object.class, name = "nullArgumentOverload")
 public final class CompilerRegressionExpressions {

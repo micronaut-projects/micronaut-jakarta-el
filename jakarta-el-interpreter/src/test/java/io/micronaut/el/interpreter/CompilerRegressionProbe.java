@@ -66,6 +66,10 @@ public class CompilerRegressionProbe {
         return 5;
     }
 
+    public Box<String> getBox() {
+        return new Box<>();
+    }
+
     public Optional<String> getOptionalTitle() {
         return Optional.of("opt");
     }
@@ -115,5 +119,17 @@ public class CompilerRegressionProbe {
 
     public String takeSerializable(Serializable value) {
         return "ser:" + value;
+    }
+
+    /**
+     * A nested generic class with a static method, which an expression invokes through an instance of it.
+     *
+     * @param <T> The type it boxes
+     */
+    public static class Box<T> {
+
+        public static String label(String value) {
+            return "box:" + value;
+        }
     }
 }

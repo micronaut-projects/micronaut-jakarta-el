@@ -742,7 +742,7 @@ public final class ELCompiler {
         List<ExpressionDef> values = coercedArguments(baseType, target, arguments);
         if (ELTypes.isStatic(target)) {
             // a static method invoked through an instance: the instance is evaluated, then ignored
-            ClassTypeDef owner = ELTypes.staticOwner(target);
+            ClassTypeDef owner = staticOwner(target);
             return invocation(base.expression(), target, values, returnType(baseType, target),
                 (receiver, parameters) -> owner.invokeStatic(target, parameters));
         }
@@ -1611,6 +1611,22 @@ public final class ELCompiler {
         return method.getName() + "(" + Stream.of(method.getParameters())
             .map(parameter -> parameter.getType().getName())
             .collect(java.util.stream.Collectors.joining(",")) + ")";
+    }
+
+    /**
+     * The class a static method is invoked on. The declaring type of a method read through an instance carries the
+     * type arguments of the instance, {@code Optional<String>} or {@code Outer.Box<String>}, which the Java source
+     * writer would print and a static invocation cannot be written on: for Java the class is named alone, as an
+     * inner class where it is nested. The bytecode written for Groovy and Kotlin names the class without its type
+     * arguments, and needs the element for whether it is an interface.
+     */
+    private ClassTypeDef staticOwner(MethodElement method) {
+        ClassElement declaring = method.getDeclaringType();
+        if (declaring.getTypeArguments().isEmpty()
+            || context.getVisitorContext().getLanguage() != io.micronaut.inject.visitor.VisitorContext.Language.JAVA) {
+            return ELTypes.staticOwner(method);
+        }
+        return ClassTypeDef.of(declaring.getName(), declaring.isInner());
     }
 
     ClassElement elementOf(Class<?> type) {
