@@ -274,6 +274,27 @@
       "comment": "The deferred overload selections of DeferredOverloadExpressions resolve through jakarta.el.BeanELResolver at runtime.",
       "type": "io.micronaut.el.test.DeferredOverloadBook",
       "allPublicMethods": true
+    },
+    {
+      "comment": "The property of an Optional is read through the resolvers at runtime, and the constructor taking it is then selected at runtime, as CompilerRegressionExpressions.constructorOfOptionalProperty does.",
+      "type": "io.micronaut.el.test.CompilerRegressionProbe",
+      "methods": [
+        {
+          "name": "getTitle",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "io.micronaut.el.test.CompilerRegressionResource",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Comparable"
+          ]
+        }
+      ]
     }
   ]
 }
