@@ -20,6 +20,7 @@ import io.micronaut.core.order.Ordered;
 import io.micronaut.core.type.Argument;
 import io.micronaut.el.ELMethod;
 import io.micronaut.el.ELMethodExecutor;
+import io.micronaut.el.runtime.ELDeclaredMethod;
 import io.micronaut.el.runtime.ELMethods;
 import jakarta.el.ELClass;
 import jakarta.el.ELContext;
@@ -122,7 +123,10 @@ public final class ReflectiveELMethodExecutor implements ELMethodExecutor {
         }
     }
 
-    private static final class ReflectiveMethod implements ELMethod {
+    private static final class ReflectiveMethod implements ELMethod, ELDeclaredMethod {
+        // the value the earlier releases computed, kept so that a method they serialized is restored
+        private static final long serialVersionUID = -1978466155015509823L;
+
         private final Class<?> owner;
         private final String name;
         private final Class<?>[] parameterTypes;
@@ -136,6 +140,11 @@ public final class ReflectiveELMethodExecutor implements ELMethodExecutor {
             this.parameterTypes = accessible.getParameterTypes().clone();
             this.staticMethod = staticMethod;
             this.method = accessible;
+        }
+
+        @Override
+        public Class<?> declaringType() {
+            return owner;
         }
 
         @Override
@@ -198,6 +207,9 @@ public final class ReflectiveELMethodExecutor implements ELMethodExecutor {
     }
 
     private static final class ConstructorMethod implements ELMethod {
+        // the value the earlier releases computed, kept so that a method they serialized is restored
+        private static final long serialVersionUID = 2823029146503571928L;
+
         private final Class<?> owner;
         private final Class<?>[] parameterTypes;
         private final boolean varArgs;

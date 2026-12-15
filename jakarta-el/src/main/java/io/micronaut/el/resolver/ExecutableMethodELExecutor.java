@@ -289,6 +289,9 @@ public final class ExecutableMethodELExecutor extends ELResolver implements ELMe
     // reusable, so a call site resolves it again rather than keeping it
     @SuppressWarnings("java:S1948")
     private static final class ExecutableELMethod implements ELMethod {
+        // the value the earlier releases computed, kept so that a method they serialized is restored
+        private static final long serialVersionUID = -4967291533295190157L;
+
 
         private final ExecutableMethod<Object, Object> method;
 

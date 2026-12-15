@@ -267,14 +267,14 @@ class ELSandboxTest {
     }
 
     @Test
-    void aFunctionWhoseDeclaringClassCannotBeToldIsDenied() throws NoSuchMethodException {
-        // a mapper answering with another method the second time it is asked: the method the executor bound is
-        // not the one whose class would be checked, so the function is denied rather than checked against the
-        // wrong class
-        Method bound = Math.class.getMethod("abs", int.class);
-        Method other = Integer.class.getMethod("valueOf", int.class);
-        assertDenied(drifting(bound, other), "${rt:f(1)}");
-        assertEquals((Object) 1, evaluate(unrestricted(drifting(bound, other)), "${rt:f(-1)}"));
+    void theClassCheckedIsTheOneOfTheFunctionTheExecutorBound() throws NoSuchMethodException {
+        // the class is read from the method the executor bound, not from the mapper asked again, so a mapper
+        // answering with another method the second time neither denies an allowed function nor allows a denied one
+        Method abs = Math.class.getMethod("abs", int.class);
+        Method spin = Thread.class.getMethod("onSpinWait");
+        assertEquals((Object) 1, evaluate(drifting(abs, spin), "${rt:f(-1)}"));
+        assertDenied(drifting(spin, abs), "${rt:f()}");
+        assertNull(evaluate(unrestricted(drifting(spin, abs)), "${rt:f()}"));
     }
 
     @Test

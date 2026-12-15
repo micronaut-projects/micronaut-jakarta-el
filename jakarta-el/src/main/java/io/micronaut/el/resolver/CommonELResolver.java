@@ -16,7 +16,6 @@
 package io.micronaut.el.resolver;
 
 import io.micronaut.core.annotation.Internal;
-import io.micronaut.core.reflect.ReflectionUtils;
 import io.micronaut.core.type.Argument;
 import io.micronaut.el.ELMethod;
 import io.micronaut.el.ELMethodExecutor;
@@ -159,13 +158,11 @@ public final class CommonELResolver extends ELResolver implements ELMethodExecut
         if (index < 0 || index >= length) {
             throw new PropertyNotFoundException();
         }
-        // the value is coerced to the component type, as the ArrayELResolver of the specification requires the
-        // caller to, so that the assignment of a Long to an int[] or of a number to a String[] stores the
-        // coerced value rather than failing the JVM array store check. A value the caller already coerced, as
-        // ELResolution.setValue does, is stored as it is: a converter of the context runs once per assignment
-        Class<?> componentType = base.getClass().getComponentType();
-        Object coerced = value != null && ReflectionUtils.getWrapperType(componentType).isInstance(value)
-            ? value : ELSupport.coerceToType(context, value, componentType);
+        // the caller coerces the value to the component type, as the ArrayELResolver of the specification requires
+        // and ELResolution.setValue does: a value it did not coerce, a Long for an int[] or a number for a
+        // String[], is coerced here rather than failing the JVM array store check, and nothing else is converted
+        // again
+        Object coerced = ELSupport.coerceForStore(context, value, base.getClass().getComponentType());
         try {
             ELArray.set(base, index, coerced);
         } catch (IllegalArgumentException | ClassCastException e) {

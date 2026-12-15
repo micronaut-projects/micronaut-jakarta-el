@@ -92,6 +92,30 @@ public final class ELSupport {
     }
 
     /**
+     * The value a resolver stores into a property or an array element of the type. The caller of
+     * {@code ELResolver.setValue} coerces the value, as {@link ELResolution#setValue} does, so that the converters
+     * of the context run once per assignment: a value that already is of the type is stored as it is, and a null as
+     * it is, or as the default of a primitive type by the standard rules, without consulting the converters again.
+     * Only a value of another type, which a caller that did not coerce hands over, is coerced here.
+     *
+     * @param context The context
+     * @param value   The value handed to the resolver
+     * @param type    The type of the property or of the element
+     * @return The value to store
+     * @since 1.2.0
+     */
+    @Nullable
+    public static Object coerceForStore(ELContext context, @Nullable Object value, Class<?> type) {
+        if (value == null) {
+            return type.isPrimitive() ? coerce(null, type) : null;
+        }
+        if (io.micronaut.core.reflect.ReflectionUtils.getWrapperType(type).isInstance(value)) {
+            return value;
+        }
+        return coerceToType(context, value, type);
+    }
+
+    /**
      * Coerces a value applying the standard rules of the specification.
      *
      * @param value The value

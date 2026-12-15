@@ -21,6 +21,7 @@ import io.micronaut.core.type.Argument;
 import io.micronaut.el.ELMethod;
 import io.micronaut.el.ELSandbox;
 import io.micronaut.el.ELSandboxException;
+import io.micronaut.el.runtime.ELDeclaredMethod;
 import io.micronaut.el.runtime.ELSandboxedResolution;
 import jakarta.el.ELClass;
 import jakarta.el.ELContext;
@@ -44,31 +45,15 @@ final class SandboxedELMethod implements ELMethod {
 
     private static final long serialVersionUID = 1L;
 
+    // the only field, as in the earlier releases, so that a method serialized by one of them is restored under the
+    // checks of this one: the class of a function is read from the method itself on each invocation
     private final ELMethod method;
-    private final boolean function;
-    private final @Nullable Class<?> functionOwner;
 
     /**
-     * @param method The method the reflective executor resolved
+     * @param method The method or the function the reflective executor resolved
      */
     SandboxedELMethod(ELMethod method) {
-        this(method, false, null);
-    }
-
-    private SandboxedELMethod(ELMethod method, boolean function, @Nullable Class<?> functionOwner) {
         this.method = method;
-        this.function = function;
-        this.functionOwner = functionOwner;
-    }
-
-    /**
-     * @param method The function the reflective executor bound, invoked without a base object
-     * @param owner  The class declaring it, or {@code null} when it cannot be told, which denies the function
-     *               under any sandbox but {@link ELSandbox#UNRESTRICTED}
-     * @return The sandboxed function
-     */
-    static SandboxedELMethod function(ELMethod method, @Nullable Class<?> owner) {
-        return new SandboxedELMethod(method, true, owner);
     }
 
     /**
@@ -86,15 +71,16 @@ final class SandboxedELMethod implements ELMethod {
     public Object invoke(ELContext context, @Nullable Object base, Object @Nullable [] arguments) {
         ELSandbox sandbox = ELSandbox.of(context);
         // the class of the base object, or the class of a static method, a constructor or a function, and the
-        // method itself, before it runs: what it does is done by the time its value is checked
+        // method itself, before it runs: what it does is done by the time its value is checked. A method is
+        // only ever invoked on a base object, so no base object is a function, whose class is the one declaring
+        // the very method that runs, as the method tells it; a function that cannot tell its class is denied
         if (base != null) {
             ELSandboxedResolution.checkInvocation(sandbox, base, method.getName());
-        } else if (function && sandbox != ELSandbox.UNRESTRICTED) {
-            Class<?> owner = functionOwner;
-            if (owner == null) {
+        } else if (sandbox != ELSandbox.UNRESTRICTED) {
+            if (!(method instanceof ELDeclaredMethod declared)) {
                 throw new ELSandboxException(method.getName());
             }
-            ELSandboxedResolution.checkInvocation(sandbox, new ELClass(owner), method.getName());
+            ELSandboxedResolution.checkInvocation(sandbox, new ELClass(declared.declaringType()), method.getName());
         }
         return ELSandboxedResolution.checkValue(sandbox, method.invoke(context, base, arguments));
     }

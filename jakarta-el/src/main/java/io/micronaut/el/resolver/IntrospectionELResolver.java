@@ -133,7 +133,8 @@ public final class IntrospectionELResolver extends ELResolver implements ELMetho
                 + beanProperty.getDeclaringType().getName() + " is not writable");
         }
         context.setPropertyResolved(base, property);
-        Object coerced = ELSupport.coerceToType(context, value, beanProperty.getType());
+        // the caller coerces the value, as ELResolution.setValue does, so only a value it did not coerce is
+        Object coerced = ELSupport.coerceForStore(context, value, beanProperty.getType());
         try {
             beanProperty.set(base, coerced);
         } catch (ELException e) {
@@ -244,6 +245,9 @@ public final class IntrospectionELResolver extends ELResolver implements ELMetho
     // so nothing of it is held in the state an expression writes out, and the method is not reusable
     @SuppressWarnings("java:S1948")
     private static final class IntrospectionMethod implements ELMethod {
+        // the value the earlier releases computed, kept so that a method they serialized is restored
+        private static final long serialVersionUID = 8810109107756696860L;
+
         private final BeanMethod<Object, Object> method;
 
         private IntrospectionMethod(BeanMethod<Object, Object> method) {
