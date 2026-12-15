@@ -265,13 +265,21 @@ class CompilerRegressionInterpretedTest {
     }
 
     /**
-     * The compiler rejects these when it compiles them, and now reports each on the member declaring it, all of
-     * them at once (CompilerRegressionProcessorTest), so no generated expression can exist for them. The closest
-     * runtime contract is the interpreter failing on evaluation the same expressions.
+     * The compiler rejects an undeclared function when it compiles it, and reports it on the member declaring it
+     * (CompilerRegressionProcessorTest), so no generated expression can exist for it. The closest runtime contract
+     * is the interpreter failing on evaluating the same expression.
      */
     @Test
     void whatTheCompilerRejectsFailsWhenInterpreted() {
         assertThrows(ELException.class, () -> value("${fn:missing(1)}"));
+    }
+
+    /**
+     * A property the type does not declare compiles with a warning and fails when evaluated, as its generated
+     * counterpart {@code missingProperty} of {@code CompilerRegressionExpressions} does.
+     */
+    @Test
+    void aMissingPropertyFailsWhenEvaluated() {
         assertThrows(PropertyNotFoundException.class, () -> value("${probe.nope}"));
     }
 

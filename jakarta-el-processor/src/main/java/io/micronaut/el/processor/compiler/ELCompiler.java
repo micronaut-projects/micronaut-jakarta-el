@@ -75,6 +75,7 @@ public final class ELCompiler {
     private static final ClassTypeDef EL_SUPPORT = ClassTypeDef.of(ELSupport.class);
     private static final ClassTypeDef EL_ARITHMETIC = ClassTypeDef.of(ELArithmetic.class);
     private static final ClassTypeDef EL_RESOLUTION = ClassTypeDef.of(ELResolution.class);
+    private static final ClassTypeDef EL_METHODS = ClassTypeDef.of(io.micronaut.el.runtime.ELMethods.class);
     private static final ClassTypeDef EL_LAMBDAS = ClassTypeDef.of(ELLambdas.class);
     private static final ClassTypeDef EL_COLLECTIONS = ClassTypeDef.of(ELCollections.class);
     private static final ClassTypeDef EL_CLASS = ClassTypeDef.of(ELClass.class);
@@ -599,9 +600,11 @@ public final class ELCompiler {
                                   ExpressionDef ctx) {
         ClassElement baseType = base.type();
         if (baseType != null && isOptional(baseType)) {
-            // the OptionalELResolver of the specification: the property of the value, null when it is empty
-            return access(unwrapOptional(base, baseType), ctx, (value, accessContext) ->
-                compileProperty(property, propertyName, value, accessContext));
+            // the OptionalELResolver of the specification resolves the property of the value, null when it is empty;
+            // the resolvers before it, the ones of an application among them, are offered the Optional itself first,
+            // as when the expression is interpreted, so the Optional stays the base of a resolution at runtime
+            return dynamic(runtime(EL_RESOLUTION, "getValue", TypeDef.OBJECT,
+                ctx, base.expression(), compile(property.property(), ctx)));
         }
         if (baseType != null) {
             Typed collection = compileCollectionAccess(base, baseType, property.property(), ctx);
@@ -1683,6 +1686,18 @@ public final class ELCompiler {
         int count = compiledArguments.size();
         ParameterElement[] parameters = method.getParameters();
         List<ExpressionDef> values = new ArrayList<>(count);
+        if (decidesVarargsAtRuntime(method, compiledArguments)) {
+            // a single argument whose static type may hold an array of the parameter, or a null array, is packed by
+            // its value, as the interpreter packs it: the array itself, or the single element of a new one
+            int fixed = parameters.length - 1;
+            for (int i = 0; i < fixed; i++) {
+                values.add(coercedArgument(receiver, method, compiledArguments, i, ELArguments.parameter(method, i, false)));
+            }
+            ClassElement arrayType = parameters[fixed].getType();
+            values.add(runtime(EL_METHODS, "varargsArgument", erasure(arrayType), compiledArguments.ctx(),
+                compiledArguments.typed(fixed).expression(), ExpressionDef.constant(erasure(arrayType))));
+            return values;
+        }
         boolean directVarargsArray = false;
         for (int i = 0; i < count; i++) {
             boolean direct = compiledArguments.isDirectVarargsArray(method, i);
@@ -1699,6 +1714,28 @@ public final class ELCompiler {
         ClassElement component = parameters[fixed].getType().fromArray();
         packed.add(erasure(component).array().instantiate(values.subList(fixed, values.size())));
         return packed;
+    }
+
+    /**
+     * Whether the single argument in the position of the variable arity parameter is packed by its runtime value:
+     * its static type is an array, which may be null, or a supertype of every array, which may hold one.
+     */
+    private static boolean decidesVarargsAtRuntime(MethodElement method, ELArguments arguments) {
+        ParameterElement[] parameters = method.getParameters();
+        if (!method.isVarArgs() || arguments.size() != parameters.length) {
+            return false;
+        }
+        int last = parameters.length - 1;
+        if (arguments.nodes().get(last) instanceof ELNode.Lambda) {
+            return false;
+        }
+        ClassElement type = arguments.typed(last).type();
+        if (type == null || isUnknown(type) || type.isArray()) {
+            return true;
+        }
+        String name = type.getName();
+        return !type.isPrimitive() && (name.equals(Object.class.getName()) || name.equals(Cloneable.class.getName())
+            || name.equals(java.io.Serializable.class.getName()));
     }
 
     private ExpressionDef coercedArgument(@Nullable ClassElement receiver,

@@ -165,6 +165,7 @@ class CompilerRegressionExpressionsTest {
         assertEquals(java.util.Optional.of("x"), value(OPTIONAL_NAMED_OF_NULLABLE));
         assertEquals("box:x", value(NESTED_STATIC_THROUGH_INSTANCE));
         assertEquals("gen:x", value(GENERIC_CLASS_FUNCTION));
+        assertThrows(PropertyNotFoundException.class, () -> value(MISSING_PROPERTY));
     }
 
     @Test

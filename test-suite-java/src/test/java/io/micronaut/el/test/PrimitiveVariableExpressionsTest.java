@@ -29,6 +29,7 @@ class PrimitiveVariableExpressionsTest {
         assertEquals("Integer:2", value(VARIABLE));
         assertEquals("Integer:2", value(PROPERTY));
         assertEquals("Long:2", value(ARITHMETIC));
+        assertEquals("Integer:2", value(METHOD_RESULT));
     }
 
     @Test

@@ -41,6 +41,10 @@ public class PrimitiveVariableBean {
         return "Long:" + value;
     }
 
+    public int two() {
+        return 2;
+    }
+
     public String repeat(int times) {
         return "ab".repeat(times);
     }

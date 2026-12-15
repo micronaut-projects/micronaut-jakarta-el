@@ -44,6 +44,9 @@ import io.micronaut.el.annotation.ELVariable;
 // an int and an int[] are different parameter types, though both are named after int
 @ELExpression(value = "${bean.shape(numbers)}", expectedType = Object.class, name = "arrayOverload")
 @ELExpression(value = "${bean.shape(7)}", expectedType = Object.class, name = "primitiveOverload")
+// a null array is the single element of the variable arity array, and an object holding an array is the array
+@ELExpression(value = "${bean.describe(bean.noStrings)}", expectedType = Object.class, name = "nullArrayArgument")
+@ELExpression(value = "${bean.describe(bean.hiddenStrings)}", expectedType = Object.class, name = "objectHoldingArray")
 public final class VarargsSpreadExpressions {
 
     private VarargsSpreadExpressions() {

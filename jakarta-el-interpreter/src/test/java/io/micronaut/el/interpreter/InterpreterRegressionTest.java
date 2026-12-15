@@ -180,7 +180,8 @@ class InterpreterRegressionTest {
 
     /**
      * A lambda held by a variable is shared by every evaluation reading it; evaluating it concurrently with a
-     * context of each own does not move the context of the lambda.
+     * context of each own does not move the context of the lambda. The generated counterpart, with the same text, is
+     * {@code io.micronaut.el.test.LambdaSharingExpressionsTest}.
      */
     @Test
     void aSharedLambdaIsInvokedConcurrentlyWithTheContextOfEachEvaluation() throws Exception {
@@ -253,6 +254,9 @@ class InterpreterRegressionTest {
             new Class<?>[0]).invoke(context, new Object[0]));
         assertEquals("n", factory.createMethodExpression(context, "${bean.getName()}", Integer.class,
             null).invoke(context, null));
+        // a void return hint does not discard the value of a method with parameters provided
+        assertEquals(2, factory.createMethodExpression(context, "${bean.two()}", void.class,
+            null).invoke(context, null));
         // a literal-expression is still coerced, by the section 1.2.1.2
         assertEquals(5, factory.createMethodExpression(context, "5", Integer.class,
             new Class<?>[0]).invoke(context, new Object[0]));
@@ -281,7 +285,8 @@ class InterpreterRegressionTest {
         assertEquals("str2", lambda.invoke(context, 2));
         assertEquals("str2", ((LambdaExpression) expression.getValue(new StandardELContext(factory)))
             .invoke(new StandardELContext(factory), 2));
-        // a lambda parameter shadows a variable of the same name, which is therefore not captured
+        // a lambda parameter shadows a variable of the same name, which is therefore not captured; generated in
+        // io.micronaut.el.test.LambdaSharingExpressionsTest
         LambdaExpression shadowing = (LambdaExpression) factory.createValueExpression(context, "${s -> s += 1}",
             Object.class).getValue(context);
         assertEquals("p1", shadowing.invoke(new StandardELContext(factory), "p"));

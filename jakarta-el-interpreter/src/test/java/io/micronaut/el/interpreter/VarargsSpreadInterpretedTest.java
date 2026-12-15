@@ -92,4 +92,10 @@ class VarargsSpreadInterpretedTest {
         assertEquals("int[2]", value("${bean.shape(numbers)}"));
         assertEquals("int", value("${bean.shape(7)}"));
     }
+
+    @Test
+    void theSingleArgumentIsPackedByItsRuntimeValue() {
+        assertEquals("1:null", value("${bean.describe(bean.noStrings)}"));
+        assertEquals("2:java.lang.String", value("${bean.describe(bean.hiddenStrings)}"));
+    }
 }

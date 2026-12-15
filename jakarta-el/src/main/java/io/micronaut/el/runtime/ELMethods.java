@@ -372,6 +372,28 @@ public final class ELMethods {
     }
 
     /**
+     * The variable arity parameter of a call whose single argument in its position is decided by its value, as
+     * {@link #coerceArguments} decides it: an array assignable to the parameter is the array itself, and anything
+     * else, a null included, is the single element of a new array. A compiled call uses this where the static type of
+     * the argument may hold either, so that it packs the argument as an interpreted call does.
+     *
+     * @param context       The context
+     * @param argument      The argument
+     * @param parameterType The array type of the variable arity parameter
+     * @return The array passed as the parameter
+     * @since 1.2.0
+     */
+    public static Object varargsArgument(ELContext context, @Nullable Object argument, Class<?> parameterType) {
+        if (argument != null && passesArray(argument, parameterType)) {
+            return argument;
+        }
+        Class<?> componentType = parameterType.getComponentType();
+        Object varargs = ELArray.newInstance(componentType, 1);
+        ELArray.set(varargs, 0, ELSupport.coerceToType(context, argument, componentType));
+        return varargs;
+    }
+
+    /**
      * Whether an argument is passed as the variable arity array itself, as {@link #spreadsArray} selects it.
      *
      * @param argument      The single argument of the variable arity parameter

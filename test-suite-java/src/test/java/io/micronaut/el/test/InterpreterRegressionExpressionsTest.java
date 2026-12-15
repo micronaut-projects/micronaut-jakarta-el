@@ -96,6 +96,8 @@ class InterpreterRegressionExpressionsTest {
         assertEquals("n", InterpreterRegressionExpressions$ELExpressions.UNCOERCED_NAME.invoke(context, new Object[0]));
         assertEquals(2, InterpreterRegressionExpressions$ELExpressions.UNCOERCED_TWO.invoke(context, new Object[0]));
         assertEquals("n", InterpreterRegressionExpressions$ELExpressions.UNCOERCED_PROVIDED_NAME.invoke(context, null));
+        // a void return hint does not discard the value of a method with parameters provided
+        assertEquals(2, InterpreterRegressionExpressions$ELExpressions.VOID_HINT_TWO.invoke(context, null));
         // a literal-expression is still coerced, by the section 1.2.1.2
         assertEquals(5, factory.createMethodExpression(context, "5", Integer.class, new Class<?>[0])
             .invoke(context, new Object[0]));

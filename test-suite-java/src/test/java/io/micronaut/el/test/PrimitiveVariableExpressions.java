@@ -20,6 +20,7 @@ import io.micronaut.el.annotation.ELVariable;
 @ELExpression(value = "${bean.which(count)}", expectedType = Object.class, name = "variable")
 @ELExpression(value = "${bean.which(bean.count)}", expectedType = Object.class, name = "property")
 @ELExpression(value = "${bean.which(count + 0)}", expectedType = Object.class, name = "arithmetic")
+@ELExpression(value = "${bean.which(bean.two())}", expectedType = Object.class, name = "methodResult")
 @ELExpression(value = "${bean.repeat(count)}", expectedType = Object.class, name = "primitiveParameter")
 @ELExpression(value = "${bean.repeat(none)}", expectedType = Object.class, name = "nullToPrimitive")
 @ELExpression(value = "${count + 1}", expectedType = Object.class, name = "primitiveArithmetic")

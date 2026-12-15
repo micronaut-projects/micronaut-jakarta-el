@@ -269,6 +269,11 @@
     },
     {
       "type": "java.util.stream.ReferencePipeline$3"
+    },
+    {
+      "comment": "The deferred overload selections of DeferredOverloadExpressions resolve through jakarta.el.BeanELResolver at runtime.",
+      "type": "io.micronaut.el.test.DeferredOverloadBook",
+      "allPublicMethods": true
     }
   ]
 }

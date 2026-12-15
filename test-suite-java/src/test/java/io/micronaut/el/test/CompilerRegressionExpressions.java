@@ -90,6 +90,8 @@ import io.micronaut.el.annotation.ELVariable;
 @ELExpression(value = "${probe.box.label('x')}", expectedType = Object.class, name = "nestedStaticThroughInstance")
 // a function declared on a generic class is invoked on the class without its type variables
 @ELExpression(value = "${gen:label('x')}", expectedType = Object.class, name = "genericClassFunction")
+// a property the type does not declare compiles with a warning, and fails when evaluated
+@ELExpression(value = "${probe.nope}", expectedType = Object.class, name = "missingProperty")
 // a null argument selects the primitive overload
 @ELExpression(value = "${probe.nullable(null)}", expectedType = Object.class, name = "nullArgumentOverload")
 public final class CompilerRegressionExpressions {

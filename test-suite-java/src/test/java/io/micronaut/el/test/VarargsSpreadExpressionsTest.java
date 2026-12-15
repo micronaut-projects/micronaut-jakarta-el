@@ -61,4 +61,10 @@ class VarargsSpreadExpressionsTest {
         assertEquals("int[2]", value(ARRAY_OVERLOAD));
         assertEquals("int", value(PRIMITIVE_OVERLOAD));
     }
+
+    @Test
+    void theSingleArgumentIsPackedByItsRuntimeValue() {
+        assertEquals("1:null", value(NULL_ARRAY_ARGUMENT));
+        assertEquals("2:java.lang.String", value(OBJECT_HOLDING_ARRAY));
+    }
 }

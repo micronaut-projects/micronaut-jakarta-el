@@ -33,6 +33,22 @@ public class VarargsSpreadBean {
         return Arrays.stream(parts).map(String::valueOf).collect(Collectors.joining(separator));
     }
 
+    // the single argument of a variable arity parameter is packed by its runtime value
+    public String describe(Object... values) {
+        if (values == null) {
+            return "null array";
+        }
+        return values.length + ":" + (values[0] == null ? "null" : values[0].getClass().getTypeName());
+    }
+
+    public String[] getNoStrings() {
+        return null;
+    }
+
+    public Object getHiddenStrings() {
+        return new String[]{"a", "b"};
+    }
+
     // overloads whose parameter types share the name of their component
     public String shape(int value) {
         return "int";

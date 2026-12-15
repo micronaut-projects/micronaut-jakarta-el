@@ -58,6 +58,7 @@ class PrimitiveVariableInterpretedTest {
         assertEquals("Integer:2", value("${bean.which(count)}"));
         assertEquals("Integer:2", value("${bean.which(bean.count)}"));
         assertEquals("Long:2", value("${bean.which(count + 0)}"));
+        assertEquals("Integer:2", value("${bean.which(bean.two())}"));
     }
 
     @Test

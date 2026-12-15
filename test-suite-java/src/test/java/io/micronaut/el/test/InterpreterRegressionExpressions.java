@@ -48,6 +48,7 @@ import io.micronaut.el.annotation.ELVariable;
 @ELMethodExpression(value = "${bean.two}", expectedReturnType = String.class, name = "uncoercedTwo")
 @ELMethodExpression(value = "${bean.getName()}", expectedReturnType = Integer.class,
     name = "uncoercedProvidedName")
+@ELMethodExpression(value = "${bean.two()}", expectedReturnType = void.class, name = "voidHintTwo")
 public final class InterpreterRegressionExpressions {
 
     /**
