@@ -13,7 +13,10 @@ import io.micronaut.el.annotation.ELVariable;
     variables = @ELVariable(name = "probe", type = CompilerRegressionProbe.class),
     imports = CompilerRegressionResource.class,
     staticImports = CompilerRegressionFunctions.class,
-    functions = @ELFunctions(value = CompilerRegressionFunctions.class, prefix = "fn")
+    functions = {
+        @ELFunctions(value = CompilerRegressionFunctions.class, prefix = "fn"),
+        @ELFunctions(value = CompilerRegressionGenericFunctions.class, prefix = "gen")
+    }
 )
 // the operands of ?:, && and || that are not taken are not evaluated
 @ELExpression(value = "${probe.flag ? probe.hit('t').trim() : probe.hit('f').trim()}", expectedType = Object.class, name = "shortTernary")
@@ -85,6 +88,8 @@ import io.micronaut.el.annotation.ELVariable;
 @ELExpression(value = "${probe.optionalTitle.ofNullable('x')}", expectedType = Object.class, name = "optionalNamedOfNullable")
 // a static method of a nested generic class invoked through an instance is named on the class
 @ELExpression(value = "${probe.box.label('x')}", expectedType = Object.class, name = "nestedStaticThroughInstance")
+// a function declared on a generic class is invoked on the class without its type variables
+@ELExpression(value = "${gen:label('x')}", expectedType = Object.class, name = "genericClassFunction")
 // a null argument selects the primitive overload
 @ELExpression(value = "${probe.nullable(null)}", expectedType = Object.class, name = "nullArgumentOverload")
 public final class CompilerRegressionExpressions {

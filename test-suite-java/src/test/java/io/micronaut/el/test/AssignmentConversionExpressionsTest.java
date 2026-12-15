@@ -35,10 +35,12 @@ class AssignmentConversionExpressionsTest {
     @Test
     void aValueOfThePropertyTypeIsStillConvertedOnce() {
         ConversionCounter counter = new ConversionCounter();
-        CompiledELContext context = new CompiledELContext(new TrimmingConverter()).setBean("counter", counter);
+        TrimmingConverter converter = new TrimmingConverter();
+        CompiledELContext context = new CompiledELContext(converter).setBean("counter", counter);
 
         assertEquals("x", AssignmentConversionExpressions$ELExpressions.ASSIGN_SAME_TYPE_CONVERTED.getValue(context));
         assertEquals("x", counter.getName());
+        assertEquals(1, converter.conversions);
     }
 
     /**
@@ -90,15 +92,19 @@ class AssignmentConversionExpressionsTest {
     }
 
     /**
-     * A converter that trims a string into a string: it must run for a value already of the type of the property.
+     * A converter that trims a string into a string: it must run for a value already of the type of the property, and
+     * once, which it counts, since trimming twice gives the same string.
      */
     static final class TrimmingConverter extends ELResolver {
+
+        private int conversions;
 
         @Override
         @SuppressWarnings("unchecked")
         public <T> T convertToType(ELContext context, Object value, Class<T> type) {
             if (type == String.class && value instanceof String string) {
                 context.setPropertyResolved(true);
+                conversions++;
                 return (T) string.trim();
             }
             return null;

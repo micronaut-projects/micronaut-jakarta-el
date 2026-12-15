@@ -164,6 +164,7 @@ class CompilerRegressionExpressionsTest {
         assertEquals(java.util.Optional.empty(), value(OPTIONAL_COMPUTED_EMPTY));
         assertEquals(java.util.Optional.of("x"), value(OPTIONAL_NAMED_OF_NULLABLE));
         assertEquals("box:x", value(NESTED_STATIC_THROUGH_INSTANCE));
+        assertEquals("gen:x", value(GENERIC_CLASS_FUNCTION));
     }
 
     @Test

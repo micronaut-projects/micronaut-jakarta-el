@@ -64,6 +64,7 @@ class CompilerRegressionInterpretedTest {
             CompilerRegressionFunctions.class.getMethod("read", String.class))) {
             processor.defineFunction("fn", method.getName(), method);
         }
+        processor.defineFunction("gen", "label", CompilerRegressionGenericFunctions.class.getMethod("label", String.class));
         // the sandbox is a policy of the interpreted path, not a semantic difference, and this compares semantics
         processor.getELManager().getELContext().putContext(ELSandbox.class, ELSandbox.UNRESTRICTED);
     }
@@ -209,6 +210,8 @@ class CompilerRegressionInterpretedTest {
         assertEquals(java.util.Optional.of("x"), value("${probe.optionalTitle.ofNullable('x')}"));
         // a static method of a nested generic class invoked through an instance
         assertEquals("box:x", value("${probe.box.label('x')}"));
+        // a function declared on a generic class
+        assertEquals("gen:x", value("${gen:label('x')}"));
     }
 
     @Test

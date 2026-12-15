@@ -919,7 +919,7 @@ public final class ELCompiler {
             }
             return invocation(null, declared, coercedArguments(null, declared, arguments(arguments, ctx)),
                 declared.getReturnType(),
-                (receiver, values) -> ELTypes.staticOwner(declared).invokeStatic(declared, values));
+                (receiver, values) -> staticOwner(declared).invokeStatic(declared, values));
         }
         if (!function.prefix().isEmpty()) {
             throw new ELUndeclaredFunctionException(
@@ -1614,9 +1614,10 @@ public final class ELCompiler {
     }
 
     /**
-     * The class a static method is invoked on. The declaring type of a method read through an instance carries the
-     * type arguments of the instance, {@code Optional<String>} or {@code Outer.Box<String>}, which the Java source
-     * writer would print and a static invocation cannot be written on: for Java the class is named alone, as an
+     * The class a static method or a function is invoked on. The declaring type of a method read through an instance
+     * carries the type arguments of the instance, {@code Optional<String>} or {@code Outer.Box<String>}, and the one of
+     * a function declared on a generic class its type variables, {@code Functions<T>}, which the Java source writer
+     * would print and a static invocation cannot be written on: for Java the class is named alone, as an
      * inner class where it is nested. The bytecode written for Groovy and Kotlin names the class without its type
      * arguments, and needs the element for whether it is an interface.
      */
