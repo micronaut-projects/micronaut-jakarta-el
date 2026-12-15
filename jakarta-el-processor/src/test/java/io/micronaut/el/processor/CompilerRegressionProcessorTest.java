@@ -79,6 +79,42 @@ class CompilerRegressionProcessorTest {
         assertTrue(errors.get(1).getMessage(null).contains("${1 +}"), errors.get(1).getMessage(null));
     }
 
+    /**
+     * A constructor whose argument is only typed at runtime, as the property of an Optional, is selected at runtime
+     * among the public constructors taking as many arguments; without one, the expression is still rejected when it
+     * is compiled. The interpreted runtime contract is
+     * {@code CompilerRegressionInterpretedTest.aConstructorOfTheWrongArityFailsWhenInterpreted}.
+     */
+    @Test
+    void aConstructorOfAnArgumentTypedAtRuntimeMustTakeAsManyArguments() {
+        String template = """
+            package io.micronaut.el.test.regression;
+
+            import io.micronaut.el.annotation.*;
+
+            @ELEnvironment(variables = @ELVariable(name = "holder", type = Holder.class), imports = Label.class)
+            @ELExpression(value = "EXPRESSION", expectedType = Object.class)
+            public class Expressions {
+            }
+
+            class Holder {
+                public java.util.Optional<Book> getBook() { return java.util.Optional.empty(); }
+            }
+
+            class Label {
+                public Label(String value) { }
+            }
+            """ + BOOK;
+        List<String> rejected = diagnostics(template.replace("EXPRESSION", "${Label(holder.book.title, 1)}"),
+            Diagnostic.Kind.ERROR).stream().map(diagnostic -> diagnostic.getMessage(null)).toList();
+        assertTrue(rejected.stream().anyMatch(message ->
+            message.contains("does not declare a public constructor accepting 2 argument(s)")), rejected.toString());
+
+        List<Diagnostic<?>> accepted = diagnostics(template.replace("EXPRESSION", "${Label(holder.book.title)}"),
+            Diagnostic.Kind.ERROR);
+        assertTrue(accepted.isEmpty(), accepted.toString());
+    }
+
     @Test
     void aMethodWhoseSelectionIsDeferredIsNotReportedAsUndeclared() {
         String source = """

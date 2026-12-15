@@ -283,6 +283,21 @@ class CompilerRegressionInterpretedTest {
     }
 
     /**
+     * A constructor called with an argument typed only at runtime and an argument count no public constructor takes
+     * is rejected when compiled (CompilerRegressionProcessorTest), so no generated expression can exist for it. The
+     * closest runtime contract is the interpreter failing on evaluating it, while the call of the right arity, which
+     * {@code argumentsTheRuntimeCoercionAccepts} evaluates in both modes, succeeds.
+     */
+    @Test
+    void aConstructorOfTheWrongArityFailsWhenInterpreted() {
+        CompiledELContext compiled = new CompiledELContext().setBean("probe", new CompilerRegressionProbe());
+        compiled.getImportHandler().importClass(CompilerRegressionResource.class.getName());
+        compiled.putContext(ELSandbox.class, ELSandbox.UNRESTRICTED);
+        assertThrows(ELException.class, () -> factory.createValueExpression(compiled,
+            "${CompilerRegressionResource(probe.self.title, 1)}", Object.class).getValue(compiled));
+    }
+
+    /**
      * A property the type does not declare compiles with a warning and fails when evaluated, as its generated
      * counterpart {@code missingProperty} of {@code CompilerRegressionExpressions} does.
      */

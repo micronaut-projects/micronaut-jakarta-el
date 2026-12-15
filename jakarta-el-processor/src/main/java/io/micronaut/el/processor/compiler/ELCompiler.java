@@ -934,9 +934,11 @@ public final class ELCompiler {
             ClassElement importedClass = context.resolveClass(name);
             if (importedClass != null) {
                 MethodElement constructor = selectConstructor(importedClass, compiledArguments);
-                if (constructor == null && compiledArguments.types().stream().anyMatch(java.util.Objects::isNull)) {
+                if (constructor == null && !constructorCandidates(importedClass, compiledArguments.size()).isEmpty()
+                    && compiledArguments.types().stream().anyMatch(java.util.Objects::isNull)) {
                     // an argument whose type is only known at runtime, as the property of an Optional, which the
-                    // resolver chain reads: the constructor is selected at runtime, as the interpreter selects it
+                    // resolver chain reads: the constructor is selected at runtime, as the interpreter selects it,
+                    // among the ones taking as many arguments, without which the expression is still rejected
                     return new Typed(runtime(EL_RESOLUTION, INVOKE, TypeDef.erasure(importedClass),
                         arguments(ctx, elClass(importedClass), ExpressionDef.constant("<init>"), compiledArguments)),
                         importedClass);
@@ -1995,15 +1997,21 @@ public final class ELCompiler {
 
     @Nullable
     private MethodElement selectConstructor(ClassElement type, ELArguments compiledArguments) {
-        List<ELNode> arguments = compiledArguments.nodes();
+        return select(constructorCandidates(type, compiledArguments.size()), compiledArguments).method();
+    }
+
+    /**
+     * @return The public constructors of the type taking as many arguments, a variable arity one included
+     */
+    private static List<MethodElement> constructorCandidates(ClassElement type, int count) {
         List<MethodElement> candidates = new ArrayList<>();
         for (MethodElement constructor : type.getEnclosedElements(ElementQuery.CONSTRUCTORS)) {
-            if (constructor.isPublic() && (constructor.getParameters().length == arguments.size()
-                || constructor.isVarArgs() && arguments.size() >= constructor.getParameters().length - 1)) {
+            if (constructor.isPublic() && (constructor.getParameters().length == count
+                || constructor.isVarArgs() && count >= constructor.getParameters().length - 1)) {
                 candidates.add(constructor);
             }
         }
-        return select(candidates, compiledArguments).method();
+        return candidates;
     }
 
     private ELArguments arguments(List<ELNode> arguments, ExpressionDef ctx) {
