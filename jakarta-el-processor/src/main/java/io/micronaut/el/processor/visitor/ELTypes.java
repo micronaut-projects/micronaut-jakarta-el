@@ -160,7 +160,9 @@ public final class ELTypes {
             String name = declaring.getName();
             return ClassTypeDef.of(name.substring(0, name.length() - COMPANION.length()));
         }
-        return ClassTypeDef.of(declaring);
+        // the raw class: a static method is named on the class, never on a parameterization of it, which the type of
+        // an instance it is invoked through may well be, as an Optional<String> is
+        return ClassTypeDef.of(declaring.getName(), declaring.isInterface());
     }
 
     /**
