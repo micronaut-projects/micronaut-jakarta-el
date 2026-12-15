@@ -934,6 +934,13 @@ public final class ELCompiler {
             ClassElement importedClass = context.resolveClass(name);
             if (importedClass != null) {
                 MethodElement constructor = selectConstructor(importedClass, compiledArguments);
+                if (constructor == null && compiledArguments.types().stream().anyMatch(java.util.Objects::isNull)) {
+                    // an argument whose type is only known at runtime, as the property of an Optional, which the
+                    // resolver chain reads: the constructor is selected at runtime, as the interpreter selects it
+                    return new Typed(runtime(EL_RESOLUTION, INVOKE, TypeDef.erasure(importedClass),
+                        arguments(ctx, elClass(importedClass), ExpressionDef.constant("<init>"), compiledArguments)),
+                        importedClass);
+                }
                 if (constructor == null) {
                     throw new ELCompilationException("The class " + importedClass.getName()
                         + " does not declare a public constructor accepting " + arguments.size()

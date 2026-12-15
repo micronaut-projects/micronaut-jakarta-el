@@ -164,6 +164,14 @@ class CompilerRegressionInterpretedTest {
         assertThrows(ELException.class, () -> value("${fn:list(probe.charSequence)}"));
         assertEquals("cmp:5", value("${cmp(probe.number)}"));
         assertEquals("resource:5", value("${CompilerRegressionResource(probe.number).name}"));
+        // the property of an Optional is only typed at runtime, which selects the constructor taking it; the
+        // context is the one of the generated counterpart, whose resolvers include the OptionalELResolver that the
+        // StandardELContext of an ELProcessor leaves out
+        CompiledELContext compiled = new CompiledELContext().setBean("probe", new CompilerRegressionProbe());
+        compiled.getImportHandler().importClass(CompilerRegressionResource.class.getName());
+        compiled.putContext(ELSandbox.class, ELSandbox.UNRESTRICTED);
+        assertEquals("resource:EL", factory.createValueExpression(compiled,
+            "${CompilerRegressionResource(probe.self.title).name}", Object.class).getValue(compiled));
     }
 
     @Test

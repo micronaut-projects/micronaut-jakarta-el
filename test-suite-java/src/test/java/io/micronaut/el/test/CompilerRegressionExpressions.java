@@ -64,6 +64,8 @@ import io.micronaut.el.annotation.ELVariable;
 @ELExpression(value = "${fn:list(probe.charSequence)}", expectedType = Object.class, name = "charSequenceToList")
 @ELExpression(value = "${cmp(probe.number)}", expectedType = Object.class, name = "importedStaticCoercion")
 @ELExpression(value = "${CompilerRegressionResource(probe.number).name}", expectedType = Object.class, name = "constructorCoercion")
+// the property of an Optional is only typed at runtime, which selects the constructor taking it
+@ELExpression(value = "${CompilerRegressionResource(probe.self.title).name}", expectedType = Object.class, name = "constructorOfOptionalProperty")
 // a lambda returning null to a type variable
 @ELExpression(value = "${probe.supply(() -> null)}", expectedType = Object.class, name = "supplierNull")
 @ELExpression(value = "${probe.fn(x -> null)}", expectedType = Object.class, name = "functionNull")

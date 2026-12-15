@@ -70,6 +70,10 @@ public class CompilerRegressionProbe {
         return new Box<>();
     }
 
+    public Optional<CompilerRegressionProbe> getSelf() {
+        return Optional.of(this);
+    }
+
     public Optional<String> getOptionalTitle() {
         return Optional.of("opt");
     }

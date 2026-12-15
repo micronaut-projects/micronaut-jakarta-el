@@ -131,6 +131,7 @@ class CompilerRegressionExpressionsTest {
         assertThrows(ELException.class, () -> value(CHAR_SEQUENCE_TO_LIST));
         assertEquals("cmp:5", value(IMPORTED_STATIC_COERCION));
         assertEquals("resource:5", value(CONSTRUCTOR_COERCION));
+        assertEquals("resource:EL", value(CONSTRUCTOR_OF_OPTIONAL_PROPERTY));
     }
 
     @Test
