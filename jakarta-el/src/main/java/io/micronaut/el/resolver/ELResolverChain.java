@@ -382,7 +382,7 @@ public final class ELResolverChain extends CompositeELResolver {
 
     /**
      * Whether {@link Optional} declares, or inherits from {@link Object}, a public method of the name taking as many
-     * arguments. The methods are listed rather than looked up reflectively, which a native image would need the
+     * arguments, its static factories included, which an expression may invoke through an instance. The methods are listed rather than looked up reflectively, which a native image would need the
      * reflection metadata of {@code Optional} for.
      */
     private static boolean isOptionalMethod(@Nullable Object method, int arity) {
@@ -390,9 +390,10 @@ public final class ELResolverChain extends CompositeELResolver {
             return false;
         }
         return switch (name) {
-            case "get", "isPresent", "isEmpty", "stream", "hashCode", "toString", "getClass", "notify", "notifyAll" ->
-                arity == 0;
-            case "ifPresent", "filter", "map", "flatMap", "or", "orElse", "orElseGet", "equals" -> arity == 1;
+            case "get", "isPresent", "isEmpty", "stream", "hashCode", "toString", "getClass", "notify", "notifyAll",
+                 "empty" -> arity == 0;
+            case "ifPresent", "filter", "map", "flatMap", "or", "orElse", "orElseGet", "equals", "of", "ofNullable" ->
+                arity == 1;
             case "ifPresentOrElse" -> arity == 2;
             case "orElseThrow" -> arity <= 1;
             case "wait" -> arity <= 2;

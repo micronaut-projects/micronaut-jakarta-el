@@ -202,6 +202,11 @@ class CompilerRegressionInterpretedTest {
         assertEquals(true, value("${probe.optionalTitle['is' += 'Present']()}"));
         assertEquals(false, value("${probe.emptyTitle['is' += 'Present']()}"));
         assertEquals(3, value("${probe.optionalTitle['len' += 'gth']()}"));
+        // a static factory of Optional named at runtime is invoked through the instance, as when it is named in the text
+        assertEquals(java.util.Optional.of("x"), value("${probe.optionalTitle['of' += 'Nullable']('x')}"));
+        assertEquals(java.util.Optional.of("y"), value("${probe.optionalTitle['o' += 'f']('y')}"));
+        assertEquals(java.util.Optional.empty(), value("${probe.optionalTitle['emp' += 'ty']()}"));
+        assertEquals(java.util.Optional.of("x"), value("${probe.optionalTitle.ofNullable('x')}"));
     }
 
     @Test

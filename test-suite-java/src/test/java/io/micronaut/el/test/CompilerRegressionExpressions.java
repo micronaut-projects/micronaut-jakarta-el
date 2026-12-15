@@ -78,6 +78,11 @@ import io.micronaut.el.annotation.ELVariable;
 @ELExpression(value = "${probe.optionalTitle['is' += 'Present']()}", expectedType = Object.class, name = "optionalComputedMethod")
 @ELExpression(value = "${probe.emptyTitle['is' += 'Present']()}", expectedType = Object.class, name = "emptyOptionalComputedMethod")
 @ELExpression(value = "${probe.optionalTitle['len' += 'gth']()}", expectedType = Object.class, name = "optionalComputedValueMethod")
+// a static factory of Optional named at runtime is invoked through the instance, as when it is named in the text
+@ELExpression(value = "${probe.optionalTitle['of' += 'Nullable']('x')}", expectedType = Object.class, name = "optionalComputedOfNullable")
+@ELExpression(value = "${probe.optionalTitle['o' += 'f']('y')}", expectedType = Object.class, name = "optionalComputedOf")
+@ELExpression(value = "${probe.optionalTitle['emp' += 'ty']()}", expectedType = Object.class, name = "optionalComputedEmpty")
+@ELExpression(value = "${probe.optionalTitle.ofNullable('x')}", expectedType = Object.class, name = "optionalNamedOfNullable")
 // a null argument selects the primitive overload
 @ELExpression(value = "${probe.nullable(null)}", expectedType = Object.class, name = "nullArgumentOverload")
 public final class CompilerRegressionExpressions {

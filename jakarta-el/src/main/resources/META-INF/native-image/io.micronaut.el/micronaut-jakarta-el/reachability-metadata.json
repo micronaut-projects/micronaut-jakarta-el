@@ -184,6 +184,22 @@
         {
           "name": "toString",
           "parameterTypes": []
+        },
+        {
+          "name": "empty",
+          "parameterTypes": []
+        },
+        {
+          "name": "of",
+          "parameterTypes": [
+            "java.lang.Object"
+          ]
+        },
+        {
+          "name": "ofNullable",
+          "parameterTypes": [
+            "java.lang.Object"
+          ]
         }
       ]
     }

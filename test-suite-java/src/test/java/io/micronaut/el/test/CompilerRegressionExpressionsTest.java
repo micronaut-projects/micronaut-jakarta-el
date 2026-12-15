@@ -159,6 +159,10 @@ class CompilerRegressionExpressionsTest {
         assertEquals(true, value(OPTIONAL_COMPUTED_METHOD));
         assertEquals(false, value(EMPTY_OPTIONAL_COMPUTED_METHOD));
         assertEquals(3, value(OPTIONAL_COMPUTED_VALUE_METHOD));
+        assertEquals(java.util.Optional.of("x"), value(OPTIONAL_COMPUTED_OF_NULLABLE));
+        assertEquals(java.util.Optional.of("y"), value(OPTIONAL_COMPUTED_OF));
+        assertEquals(java.util.Optional.empty(), value(OPTIONAL_COMPUTED_EMPTY));
+        assertEquals(java.util.Optional.of("x"), value(OPTIONAL_NAMED_OF_NULLABLE));
     }
 
     @Test
