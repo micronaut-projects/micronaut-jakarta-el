@@ -14,7 +14,8 @@ import { NotEligibleException } from "./NotEligibleException";
 @InterceptorBean(Eligible) // <1>
 export class EligibleInterceptor implements MethodInterceptor.Required<any, any> {
 
-    private readonly expressions = new Map<string, ValueExpression>();
+    private readonly conditions = new Map<string, ValueExpression>();
+    private readonly messages = new Map<string, ValueExpression>();
 
     intercept(context: MethodInvocationContext<any, any>): any {
         const elContext = new CompiledELContext();
@@ -30,12 +31,12 @@ export class EligibleInterceptor implements MethodInterceptor.Required<any, any>
         }
 
         const condition = context.stringValue(Eligible).orElseThrow(); // <3>
-        if (this.expression(elContext, condition, Boolean).getValue(elContext) === true) {
+        if (this.expression(this.conditions, elContext, condition, Boolean).getValue(elContext) === true) {
             return context.proceed();
         }
         const otherwise = context.stringValue(Eligible, "otherwise").orElse("");
         throw new NotEligibleException(otherwise
-            ? this.expression(elContext, otherwise, String).getValue(elContext) as string
+            ? this.expression(this.messages, elContext, otherwise, String).getValue(elContext) as string
             : `${context.getMethodName()} requires ${condition}`);
     }
 
@@ -44,11 +45,12 @@ export class EligibleInterceptor implements MethodInterceptor.Required<any, any>
         return constraint.booleanValue("inclusive").orElse(false) ? amount >= minimum : amount > minimum;
     }
 
-    private expression(elContext: CompiledELContext, text: string, expectedType: JavaClassOf<any>): ValueExpression {
-        let expression = this.expressions.get(text);
+    private expression(expressions: Map<string, ValueExpression>, elContext: CompiledELContext, text: string,
+                       expectedType: JavaClassOf<any>): ValueExpression {
+        let expression = expressions.get(text);
         if (expression === undefined) {
             expression = ELManager.getExpressionFactory().createValueExpression(elContext, text, expectedType); // <4>
-            this.expressions.set(text, expression);
+            expressions.set(text, expression);
         }
         return expression;
     }

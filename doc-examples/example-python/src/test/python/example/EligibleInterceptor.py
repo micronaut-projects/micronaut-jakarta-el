@@ -40,6 +40,7 @@ class EligibleInterceptor(MethodInterceptor):
         return amount >= minimum if constraint.booleanValue("inclusive").orElse(False) else amount > minimum
 
     def expression(self, el_context: CompiledELContext, text: str, expected_type):
-        if text not in self.expressions:
-            self.expressions[text] = ELManager.getExpressionFactory().createValueExpression(el_context, text, expected_type)  # <4>
-        return self.expressions[text]
+        key = (text, expected_type)
+        if key not in self.expressions:
+            self.expressions[key] = ELManager.getExpressionFactory().createValueExpression(el_context, text, expected_type)  # <4>
+        return self.expressions[key]

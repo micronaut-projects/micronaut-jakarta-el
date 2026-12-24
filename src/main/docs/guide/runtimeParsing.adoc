@@ -46,6 +46,11 @@ NOTE: In Python the `Summary` functional interface of the application is an abst
 method, which the Python compiler compiles to a Java interface; the `functionalInterface` registration (callout 10)
 returns a Python class implementing it that invokes the lambda expression.
 
+[.lang-python]
+NOTE: The registrations are made once per JVM and call Python code of the context that was running then. When that
+context is closed, for example at the end of a test class, expressions evaluated in a later context of the same JVM
+fail where they use one of them. An application, which runs one context, is not affected.
+
 Every registration has the same shape — the declared signature, then the code that runs it:
 
 |===
@@ -125,7 +130,8 @@ a TypeScript project create the factory in a Java class, as shown here.
 
 snippet::example.ExplicitExecutorsTest[project-base="doc-examples/example", title="ExplicitExecutorsTest", languages="java,kotlin,groovy,python"]
 
-<1> A factory over the generated expressions, with the parser it hands the strings no generated source provides.
+<1> A factory with an empty list of generated sources, so it hands every expression to the parser, also one that was
+compiled.
 <2> The parser is built with the executors it may use: here the one dispatching what `BookMethods` registered,
 and nothing else.
 <3> A registered method resolves.

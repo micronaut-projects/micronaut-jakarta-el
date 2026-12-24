@@ -179,7 +179,8 @@ snippet::example.EligibleInterceptor[project-base="doc-examples/example", title=
 <1> The interceptor bound to the annotation.
 <2> The parameters of the invocation become the variables of the expressions, under their names.
 <3> The condition, read back from the metadata exactly as written.
-<4> `createValueExpression` is a lookup by text, not a parse, done once per expression.
+<4> `createValueExpression` is a lookup by text, not a parse, done once per expression and expected type: the same
+text can be a condition in one place and a message in another.
 <5> The constraints of the parameters are checked against the values of the invocation.
 <6> A violated constraint reports its interpolated message.
 
