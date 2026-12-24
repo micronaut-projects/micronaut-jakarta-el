@@ -20,7 +20,11 @@ The reflection executor is not the only way to make a type callable. An applicat
 constructors and functions its expressions use, and the interpreter dispatches them directly. Implement
 api:el.ELMethodContributor[] and name it in `META-INF/services/io.micronaut.el.ELMethodContributor`:
 
-snippet::example.BookMethods[project-base="doc-examples/example", title="BookMethods"]
+[.lang-typescript]
+NOTE: Write the contributor in Java, as shown here, and with it the classes whose methods it registers. Java's
+`ServiceLoader` creates it without an application context, and a class written in TypeScript needs one to run.
+
+snippet::example.BookMethods[project-base="doc-examples/example", title="BookMethods", languages="java,kotlin,groovy,python"]
 
 <1> The contributor, named in `META-INF/services/io.micronaut.el.ELMethodContributor`.
 <2> An instance method taking no argument.
@@ -115,7 +119,11 @@ per call.
 To leave an executor out altogether — a deployment that must not reach a method reflectively, whatever a
 transitive dependency put on the classpath — construct the parser with the executors it may use:
 
-snippet::example.ExplicitExecutorsTest[project-base="doc-examples/example", title="ExplicitExecutorsTest"]
+[.lang-typescript]
+NOTE: The parser and the executor of this example are internal classes of the module, which TypeScript cannot import. In
+a TypeScript project create the factory in a Java class, as shown here.
+
+snippet::example.ExplicitExecutorsTest[project-base="doc-examples/example", title="ExplicitExecutorsTest", languages="java,kotlin,groovy,python"]
 
 <1> A factory over the generated expressions, with the parser it hands the strings no generated source provides.
 <2> The parser is built with the executors it may use: here the one dispatching what `BookMethods` registered,

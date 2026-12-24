@@ -56,6 +56,13 @@ Dashboard newDashboard(Customer customer) { ... }
 def new_dashboard(self, customer: Customer) -> Dashboard: ...
 ----
 
+[.lang-typescript]
+[source,typescript]
+----
+@FeatureFlag("#{ customer.plan == 'PRO' or fn:betaTester(customer.id) }")
+newDashboard(customer: Customer): Dashboard { ... }
+----
+
 ==== Rules that only exist at runtime
 
 When the expression itself is data — a discount rule from a database, a condition an operator edits — add the
@@ -71,7 +78,7 @@ of this chapter walks through building them. Everything shown exists as working 
 modules use it.
 
 NOTE: The library is written in Java whatever the language of the application using it: the annotation processor
-it declares runs inside the compiler, for a Java, Kotlin, Groovy or Python build alike, so the sources of this
+it declares runs inside the compiler, for a Java, Kotlin, Groovy, Python or TypeScript build alike, so the sources of this
 section are shown in Java only. The beans declaring the expressions and the interceptor evaluating them are
 application code, and are shown in every language.
 

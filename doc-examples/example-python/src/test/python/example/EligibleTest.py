@@ -6,12 +6,11 @@ from micronaut.test.extensions.junit5.annotation import MicronautTest
 from org.junit.jupiter.api import Test
 
 from example.Customer import Customer
+from example.NotEligibleException import NotEligibleException
 from example.RegistrationService import RegistrationService
 
 # TODO(python): the generated registry cannot be imported, its name holding a `$`
 RegistrationService_ELExpressions = java.type("example.RegistrationService$ELExpressions")
-# once the exception raised by the interceptor has crossed into Java it is the Java class generated for it
-NotEligibleException = java.type("example.NotEligibleException")
 
 
 @MicronautTest
@@ -25,7 +24,7 @@ class EligibleTest:
         try:
             self.service.register(Customer("Bob", 15, "CZ"))
         except NotEligibleException as rejected:
-            assert rejected.getMessage() == "Bob must be an adult in Europe"  # <2>
+            assert str(rejected) == "Bob must be an adult in Europe"  # <2>
         else:
             assert False, "the registration should have been rejected"
 
@@ -33,7 +32,7 @@ class EligibleTest:
         try:
             self.service.deposit(Customer("Ann", 34, "DE"), 99)
         except NotEligibleException as too_small:
-            assert too_small.getMessage() == "Must be greater than or equal to 100"  # <4>
+            assert str(too_small) == "Must be greater than or equal to 100"  # <4>
         else:
             assert False, "the deposit should have been rejected"
 

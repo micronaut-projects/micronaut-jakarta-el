@@ -1,15 +1,12 @@
 from typing import Annotated
 
-import java
 from jakarta.inject import Inject
 from micronaut.test.extensions.junit5.annotation import MicronautTest
 from org.junit.jupiter.api import Test
 
 from example.BusinessRules import BusinessRules
 from example.Customer import Customer
-
-# once the exception raised by the interceptor has crossed into Java it is the Java class generated for it
-NotEligibleException = java.type("example.NotEligibleException")
+from example.NotEligibleException import NotEligibleException
 
 
 @MicronautTest
@@ -23,7 +20,7 @@ class BusinessRulesTest:
         try:
             self.rules.register(Customer("Bob", 15, "CZ"))
         except NotEligibleException as rejected:
-            assert rejected.getMessage() == "Bob must be an adult in Europe"
+            assert str(rejected) == "Bob must be an adult in Europe"
         else:
             assert False, "the registration should have been rejected"
 
@@ -31,6 +28,6 @@ class BusinessRulesTest:
         try:
             self.rules.deposit(100)
         except NotEligibleException as too_small:
-            assert too_small.getMessage() == "Must be greater than 100"
+            assert str(too_small) == "Must be greater than 100"
         else:
             assert False, "the deposit should have been rejected"

@@ -34,12 +34,10 @@ The Python examples are compiled by every build and their tests run with
   form:
   - the generated registries (`example.BookExpressions$ELExpressions`, ...): a name holding `$` cannot be imported
     (marked `TODO(python)`);
-  - primitive and array class literals (`double`, `long`, `String[]`) in `BookMethods`;
-  - the Java class generated for a Python exception (`java.type("example.NotEligibleException")`): once the
-    exception raised by the interceptor has crossed into Java it is the generated Java class, which is what a Python
-    caller of the intercepted method catches (as documented by the Python guide of Micronaut).
+  - primitive and array class literals (`double`, `long`, `String[]`) in `BookMethods`.
 - A Python exception extends `RuntimeException`; the arguments of its `super().__init__(message)` call are forwarded
-  to the Java constructor, so `getMessage()` is the message.
+  to the Java constructor, so `getMessage()` is the message in Java. A Python caller of the intercepted method
+  catches the Python class itself (since Core 5.4), and `str(exception)` is the message.
 - `Summary`, the functional interface of the application, is an abstract class with one abstract method, which the
   Python compiler compiles to a Java interface; `functionalInterface(Summary, ...)` returns a Python class
   implementing it.
