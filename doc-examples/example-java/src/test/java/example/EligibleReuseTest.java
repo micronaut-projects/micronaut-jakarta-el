@@ -1,9 +1,16 @@
 package example;
 
 import io.micronaut.context.ApplicationContext;
+import io.micronaut.el.CompiledELContext;
+import io.micronaut.el.CompiledExpressionFactory;
 import io.micronaut.el.example.eligible.Eligible;
+import io.micronaut.el.interpreter.InterpretingELExpressionParser;
+import jakarta.el.ELContext;
+import jakarta.el.ExpressionFactory;
 import jakarta.inject.Singleton;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -19,6 +26,15 @@ class EligibleReuseTest {
                 () -> service.check(new Customer("Bob", 15, "CZ")));
             assertEquals("Bob", rejected.getMessage());
         }
+    }
+
+    @Test
+    void theSameTextIsInterpretedAsAConditionAndAMessage() {
+        ExpressionFactory factory = new CompiledExpressionFactory(List.of(), new InterpretingELExpressionParser());
+        ELContext context = new CompiledELContext().setBean("customer", new Customer("Bob", 15, "CZ"));
+
+        assertEquals(false, factory.createValueExpression(context, "${ customer.name }", Boolean.class).getValue(context));
+        assertEquals("Bob", factory.createValueExpression(context, "${ customer.name }", String.class).getValue(context));
     }
 
     @Singleton
