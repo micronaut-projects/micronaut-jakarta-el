@@ -17,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap
 @InterceptorBean(Eligible::class) // <1>
 class EligibleInterceptor : MethodInterceptor<Any, Any> {
 
-    private val expressions = ConcurrentHashMap<String, ValueExpression>()
+    private val expressions = ConcurrentHashMap<Pair<String, Class<*>>, ValueExpression>()
 
     override fun intercept(context: MethodInvocationContext<Any, Any>): Any? {
         val elContext = CompiledELContext()
@@ -47,7 +47,7 @@ class EligibleInterceptor : MethodInterceptor<Any, Any> {
     }
 
     private fun expression(elContext: CompiledELContext, text: String, expectedType: Class<*>): ValueExpression =
-        expressions.computeIfAbsent(text) { key ->
-            ELManager.getExpressionFactory().createValueExpression(elContext, key, expectedType) // <4>
+        expressions.computeIfAbsent(Pair(text, expectedType)) {
+            ELManager.getExpressionFactory().createValueExpression(elContext, text, expectedType) // <4>
         }
 }

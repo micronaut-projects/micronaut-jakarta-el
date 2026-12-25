@@ -19,7 +19,7 @@ import java.util.concurrent.ConcurrentHashMap
 @InterceptorBean(Eligible) // <1>
 class EligibleInterceptor implements MethodInterceptor<Object, Object> {
 
-    private final Map<String, ValueExpression> expressions = new ConcurrentHashMap<>()
+    private final Map<List<Object>, ValueExpression> expressions = new ConcurrentHashMap<>()
 
     @Override
     Object intercept(MethodInvocationContext<Object, Object> context) {
@@ -51,8 +51,8 @@ class EligibleInterceptor implements MethodInterceptor<Object, Object> {
     }
 
     private ValueExpression expression(CompiledELContext elContext, String text, Class<?> expectedType) {
-        expressions.computeIfAbsent(text) { key ->
-            ELManager.expressionFactory.createValueExpression(elContext, key, expectedType) // <4>
+        expressions.computeIfAbsent([text, expectedType]) {
+            ELManager.expressionFactory.createValueExpression(elContext, text, expectedType) // <4>
         }
     }
 }
