@@ -14,6 +14,8 @@ dependencies {
     // BeanContext and the executable methods of a BeanDefinition, read by ExecutableMethodELExecutor
     api mn.micronaut.inject
     api projects.micronautJakartaElAnnotations
+    // @GeneratedSource, which the processor puts on every type it generates: the consumer compiles that source
+    compileOnlyApi mnSourcegen.micronaut.sourcegen.annotations
 
     testImplementation platform(libs.junit.bom)
     testImplementation libs.junit.jupiter
