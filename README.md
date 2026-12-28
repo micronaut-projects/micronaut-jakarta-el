@@ -5,7 +5,7 @@
 [![Maven Central](https://img.shields.io/maven-central/v/io.micronaut.el/micronaut-jakarta-el.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:%22io.micronaut.el%22%20AND%20a:%22micronaut-jakarta-el%22)
 [![Build Status](https://github.com/micronaut-projects/micronaut-jakarta-el/workflows/Java%20CI/badge.svg)](https://github.com/micronaut-projects/micronaut-jakarta-el/actions)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=micronaut-projects_micronaut-jakarta-el&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=micronaut-projects_micronaut-jakarta-el)
-[![Revved up by Develocity](https://img.shields.io/badge/Revved%20up%20by-Develocity-06A0CE?logo=Gradle&labelColor=02303A)](https://ge.micronaut.io/scans)
+[![Revved up by Develocity](https://img.shields.io/badge/Revved%20up%20by-Develocity-06A0CE?logo=Gradle&labelColor=02303A)](https://develocity.micronaut.io/scans)
 
 An implementation of the [Jakarta Expression Language 6.0](https://jakarta.ee/specifications/expression-language/6.0/jakarta-expression-language-spec-6.0)
 specification whose expressions and resolvers are generated at **compilation time** with
