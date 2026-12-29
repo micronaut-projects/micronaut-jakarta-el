@@ -22,6 +22,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Comparator;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.Callable;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
@@ -66,13 +67,13 @@ final class ELFunctionalInterfaces {
         Map.entry(BiConsumer.class, (context, lambda) ->
             (BiConsumer<Object, Object>) (first, second) -> call(context, lambda, first, second)),
         Map.entry(Predicate.class, (context, lambda) ->
-            (Predicate<Object>) first -> ELSupport.coerceToBoolean(call(context, lambda, first), true)),
+            (Predicate<Object>) first -> ELSupport.toBoolean(call(context, lambda, first))),
         Map.entry(BiPredicate.class, (context, lambda) -> (BiPredicate<Object, Object>) (first, second) ->
-            ELSupport.coerceToBoolean(call(context, lambda, first, second), true)),
+            ELSupport.toBoolean(call(context, lambda, first, second))),
         // the method returns a primitive, so a lambda handing back null coerces to zero rather than
         // failing to unbox, which is what the proxy does with the return type it reads from the method
         Map.entry(Comparator.class, (context, lambda) -> (Comparator<Object>) (first, second) ->
-            ELSupport.coerceToType(context, call(context, lambda, first, second), int.class))
+            Objects.requireNonNull(ELSupport.coerceToType(context, call(context, lambda, first, second), int.class)))
     );
 
     private ELFunctionalInterfaces() {
