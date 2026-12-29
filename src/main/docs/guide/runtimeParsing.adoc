@@ -20,7 +20,11 @@ The reflection executor is not the only way to make a type callable. An applicat
 constructors and functions its expressions use, and the interpreter dispatches them directly. Implement
 api:el.ELMethodContributor[] and name it in `META-INF/services/io.micronaut.el.ELMethodContributor`:
 
-snippet::example.BookMethods[project-base="doc-examples/example", title="BookMethods"]
+[.lang-typescript]
+NOTE: Write the contributor in Java, as shown here, and with it the classes whose methods it registers. Java's
+`ServiceLoader` creates it without an application context, and a class written in TypeScript needs one to run.
+
+snippet::example.BookMethods[project-base="doc-examples/example", title="BookMethods", languages="java,kotlin,groovy,python"]
 
 <1> The contributor, named in `META-INF/services/io.micronaut.el.ELMethodContributor`.
 <2> An instance method taking no argument.
@@ -36,6 +40,16 @@ specification defines in terms of `java.lang.reflect.Method`.
 <10> How a lambda expression becomes an instance of an interface the application declares, which is the one
 coercion that cannot be resolved while compiling.
 <11> The order contributors are consulted in, following the Micronaut `Ordered` contract.
+
+[.lang-python]
+NOTE: In Python the `Summary` functional interface of the application is an abstract class with a single abstract
+method, which the Python compiler compiles to a Java interface; the `functionalInterface` registration (callout 10)
+returns a Python class implementing it that invokes the lambda expression.
+
+[.lang-python]
+NOTE: The registrations are made once per JVM and call Python code of the context that was running then. When that
+context is closed, for example at the end of a test class, expressions evaluated in a later context of the same JVM
+fail where they use one of them. An application, which runs one context, is not affected.
 
 Every registration has the same shape — the declared signature, then the code that runs it:
 
@@ -110,11 +124,19 @@ per call.
 To leave an executor out altogether — a deployment that must not reach a method reflectively, whatever a
 transitive dependency put on the classpath — construct the parser with the executors it may use:
 
-[source,java]
-----
-new CompiledExpressionFactory(List.of(),
-    new InterpretingELExpressionParser(List.of(new ContributedELMethodExecutor(List.of(new BookMethods())))));
-----
+[.lang-typescript]
+NOTE: The parser and the executor of this example are internal classes of the module, which TypeScript cannot import. In
+a TypeScript project create the factory in a Java class, as shown here.
+
+snippet::example.ExplicitExecutorsTest[project-base="doc-examples/example", title="ExplicitExecutorsTest", languages="java,kotlin,groovy,python"]
+
+<1> A factory with an empty list of generated sources, so it hands every expression to the parser, also one that was
+compiled.
+<2> The parser is built with the executors it may use: here the one dispatching what `BookMethods` registered,
+and nothing else.
+<3> A registered method resolves.
+<4> A public method the application did not register is not looked up reflectively, whatever the classpath
+holds.
 
 WARNING: Runtime expressions are executable application code, not sandboxed data. When the reflection executor is
 present, the standard Jakarta EL context can construct imported classes and invoke their public static and instance
@@ -170,16 +192,21 @@ before the reflective executor, which stays the last resort. A type that is neit
 the context is left exactly where it was.
 
 Unlike an introspection, an executable method is reached through a bean context, and an application may run
-more than one, so the executor reads the context of each call rather than a static holder. Register it on the
-`ELContext` the expression is evaluated with:
+more than one, so the executor reads the context of each call rather than a static holder. Given a bean that
+declares an executable method:
 
-[source,java]
-----
-context.putContext(BeanDefinitionRegistry.class, beanContext); // <1>
-----
+snippet::example.Greeter[project-base="doc-examples/example", title="Greeter"]
+
+<1> An executable method of a bean, which is compiled into its `BeanDefinition`; the bean carries no
+introspection.
+
+Register the bean context on the `ELContext` the expression is evaluated with:
+
+snippet::example.ExecutableMethodsTest[project-base="doc-examples/example", title="ExecutableMethodsTest"]
 
 <1> `BeanContext.class` works as the key as well; `BeanContext` is a `BeanDefinitionRegistry`, which is all the
 executor needs — it reads definitions and never looks a bean up or creates one.
+<2> The method is invoked through the generated metadata of the bean definition.
 
 `new CompiledELContext(beanContext)` does this for you, and additionally puts the executor into the resolver
 chain, so expressions compiled at compilation time resolve the same methods the same way. A context that
@@ -268,10 +295,11 @@ author wrote, including where it resolves a member reflectively.
 
 To widen, narrow or remove the sandbox, register one on the context the expression is evaluated with:
 
-[source,java]
-----
-context.putContext(ELSandbox.class, ELSandbox.UNRESTRICTED);
-----
+snippet::example.SandboxTest[project-base="doc-examples/example", title="SandboxTest"]
+
+<1> The class of a bean is read reflectively by the resolvers of the specification.
+<2> Under the standard sandbox the read is denied.
+<3> The unrestricted sandbox, registered on the context, lets the same expression through.
 
 A value reflection produced is checked where it was produced, before the expression does anything with it: on
 a bean without an introspection, `${bean.type}` fails whether it is returned, passed as an argument, put in a
