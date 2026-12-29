@@ -8,43 +8,43 @@
   <testcase name="compositeELResolverPNWETest()" classname="com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT" time="0"/>
   <testcase name="compositeELResolverNPETest()" classname="com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT" time="0"/>
   <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[Dec 29, 2026 11:31:21 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logStartTest
+  <system-err><![CDATA[Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : compositeELResolverInvokeTest()
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logFinishTest
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : compositeELResolverInvokeTest()
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT cleanup
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logStartTest
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : compositeELResolverTest()
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logFinishTest
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : compositeELResolverTest()
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT cleanup
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logStartTest
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : compositeELResolverAddNPETest()
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT compositeELResolverAddNPETest
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT compositeELResolverAddNPETest
 INFO: Expected Exception thrown, when providing a null resolver to Composite.add()
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logFinishTest
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : compositeELResolverAddNPETest()
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT cleanup
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logStartTest
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : compositeELResolverPNFETest()
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logFinishTest
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : compositeELResolverPNFETest()
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT cleanup
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logStartTest
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : compositeELResolverPNWETest()
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logFinishTest
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : compositeELResolverPNWETest()
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT cleanup
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logStartTest
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logStartTest
 INFO: STARTING TEST : compositeELResolverNPETest()
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logFinishTest
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT logFinishTest
 INFO: FINISHED TEST : compositeELResolverNPETest()
-Dec 29, 2026 11:31:22 AM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT cleanup
+Dec 29, 2026 9:44:32 PM com.sun.ts.tests.el.api.jakarta_el.compositeelresolver.ELClientIT cleanup
 INFO: Cleanup method called
 ]]></system-err>
 </testsuite>
