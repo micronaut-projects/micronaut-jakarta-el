@@ -5,59 +5,59 @@
   <testcase name="elProcessorDefineFunctionCNFETest()" classname="com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT" time="0"/>
   <testcase name="elProcessorDefineFunctionNSMETest()" classname="com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT" time="0"/>
   <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT logStartTest
+  <system-err><![CDATA[Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT logStartTest
 INFO: STARTING TEST : elProcessorDefineFunctionNPETest()
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNPETest
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNPETest
 INFO: Testing: ELProcessor.defineFunction(null, function, meth)
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
 INFO: Test PASSED
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNPETest
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNPETest
 INFO: Testing: ELProcessor.defineFunction(prefix, null, meth)
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
 INFO: Test PASSED
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNPETest
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNPETest
 INFO: Testing: ELProcessor.defineFunction(prefix, function, null)
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
 INFO: Test PASSED
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNPETest
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNPETest
 INFO: Testing: ELProcessor.defineFunction(prefix, function, className, null)
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
 INFO: Test PASSED
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNPETest
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNPETest
 INFO: Testing: ELProcessor.defineFunction(prefix, function, null, method)
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
 INFO: Test PASSED
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNPETest
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNPETest
 INFO: Testing: ELProcessor.defineFunction(prefix, null, className, method)
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
 INFO: Test PASSED
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNPETest
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNPETest
 INFO: Testing: ELProcessor.defineFunction(null, function, className, method)
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
 INFO: Test PASSED
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT logFinishTest
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT logFinishTest
 INFO: FINISHED TEST : elProcessorDefineFunctionNPETest()
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT cleanup
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT logStartTest
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT logStartTest
 INFO: STARTING TEST : elProcessorDefineFunctionCNFETest()
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionCNFETest
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionCNFETest
 INFO: Testing: ELProcessor.defineFunction(null, function, className, method)
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
 INFO: Test PASSED
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT logFinishTest
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT logFinishTest
 INFO: FINISHED TEST : elProcessorDefineFunctionCNFETest()
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT cleanup
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT cleanup
 INFO: Cleanup method called
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT logStartTest
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT logStartTest
 INFO: STARTING TEST : elProcessorDefineFunctionNSMETest()
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNSMETest
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT elProcessorDefineFunctionNSMETest
 INFO: Testing: ELProcessor.defineFunction(null, function, className, method)
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.common.util.ELTestUtil checkForException
 INFO: Test PASSED
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT logFinishTest
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT logFinishTest
 INFO: FINISHED TEST : elProcessorDefineFunctionNSMETest()
-Dec 29, 2026 9:55:33 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT cleanup
+Dec 29, 2026 11:31:23 AM com.sun.ts.tests.el.api.jakarta_el.elprocessor.ELClientIT cleanup
 INFO: Cleanup method called
 ]]></system-err>
 </testsuite>
